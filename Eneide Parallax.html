@@ -1,0 +1,1979 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Æneis — Parallax · Elia Diego D'Anna</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          travertino: "#ede3d2",
+          pergamena:  "#f5ecd9",
+          inchiostro: "#1a140d",
+          ossangue:   "#7a1a1a",
+          ossanguex:  "#4a0e0e",
+          oro:        "#a07838",
+          oropallido: "#c9a45c",
+          porfido:    "#3d2828",
+          piombo:     "#5a4b3a",
+          notte:      "#0d0a07",
+        },
+        fontFamily: {
+          cap:   ['Cinzel', 'serif'],
+          serif: ['"EB Garamond"', 'serif'],
+          mono:  ['"JetBrains Mono"', 'monospace'],
+        }
+      }
+    }
+  }
+</script>
+
+<style>
+  html { scroll-behavior: smooth; }
+  body { background: #0d0a07; color: #ede3d2; font-family: 'EB Garamond', serif; }
+
+  /* base ---- */
+  .tracking-trajan { letter-spacing: .18em; }
+  .tracking-wider2 { letter-spacing: .35em; }
+
+  /* travertine paper texture for content blocks */
+  .paper {
+    background-color: #ede3d2;
+    background-image:
+      radial-gradient(1000px 600px at 10% -10%, rgba(160,120,56,.10), transparent 60%),
+      radial-gradient(700px 500px at 110% 30%, rgba(122,26,26,.06), transparent 55%),
+      repeating-linear-gradient(92deg, rgba(90,60,20,.022) 0 2px, rgba(0,0,0,0) 2px 6px),
+      repeating-linear-gradient(178deg, rgba(90,60,20,.018) 0 1px, rgba(0,0,0,0) 1px 9px);
+  }
+
+  /* ─────── PARALLAX FRAMEWORK ─────── */
+  .parallax {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: #0d0a07;            /* fallback so layer drift never exposes void */
+  }
+  .parallax .layer {
+    position: absolute;
+    inset: -25% -2% -25% -2%;       /* over-extend more so translateY can't expose edges */
+    will-change: transform;
+    pointer-events: none;
+  }
+  .parallax .layer.cover {
+    background-size: cover;
+    background-position: center;
+  }
+  .parallax .content {
+    position: relative;
+    z-index: 10;
+  }
+
+  /* ─────── DECORATIVE ELEMENTS ─────── */
+  .hr-laurel {
+    display:flex; align-items:center; gap: 14px;
+    font-family: 'Cinzel', serif;
+    color: rgba(201,164,92,.85);
+    font-size: 10px;
+    letter-spacing: .4em;
+    text-transform: uppercase;
+  }
+  .hr-laurel::before, .hr-laurel::after {
+    content:""; flex:1; height:1px;
+    background: linear-gradient(90deg, transparent, rgba(201,164,92,.55), transparent);
+  }
+  .roman-num {
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    color: #c9a45c;
+    line-height: 1;
+  }
+  .vline {
+    background: linear-gradient(180deg, transparent, rgba(201,164,92,.7), transparent);
+    width:1px;
+  }
+
+  /* HERO sun glow */
+  .sun {
+    background:
+      radial-gradient(circle at 50% 50%,
+        rgba(255, 220, 160, 1) 0%,
+        rgba(245, 180, 120, .85) 18%,
+        rgba(180, 90, 50, .55) 38%,
+        rgba(80, 30, 20, 0) 70%);
+  }
+  .sun-disc {
+    width: 360px; height: 360px;
+    border-radius: 9999px;
+    background: radial-gradient(circle at 50% 50%, #ffe6b8 0%, #f5a662 35%, #b54e2a 68%, transparent 72%);
+    filter: blur(.5px);
+    box-shadow: 0 0 120px rgba(245,170,90,.6);
+  }
+
+  /* SKY GRADIENTS for each section */
+  .sky-hero {
+    background: linear-gradient(180deg,
+      #1a0f08 0%,
+      #3a1f10 20%,
+      #7a3520 45%,
+      #c97a3c 70%,
+      #f0c478 92%,
+      #f5ddae 100%);
+  }
+  .sky-tempest {
+    background: linear-gradient(180deg,
+      #0a0c12 0%,
+      #1a2230 30%,
+      #2c3a4d 55%,
+      #3a4a5c 75%,
+      #1f2630 100%);
+  }
+  .sky-troy {
+    background: linear-gradient(180deg,
+      #0a0604 0%,
+      #2b0d05 25%,
+      #6e2410 55%,
+      #b04722 80%,
+      #e98a3a 100%);
+  }
+  .sky-voyage {
+    background: linear-gradient(180deg,
+      #142433 0%,
+      #1f3a5c 30%,
+      #3a6e92 55%,
+      #6da8c0 80%,
+      #c9dfe5 100%);
+  }
+  .sky-carthage {
+    background: linear-gradient(180deg,
+      #0c0805 0%,
+      #2a0e08 22%,
+      #6e1f14 50%,
+      #b04a26 75%,
+      #2a1208 100%);
+  }
+
+  /* SEA gradients */
+  .sea {
+    background:
+      linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.55) 100%),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 80px, rgba(0,0,0,0) 80px 200px),
+      linear-gradient(180deg, #2a3848 0%, #142028 100%);
+  }
+  .sea-calm {
+    background:
+      linear-gradient(180deg, rgba(180,210,220,.4) 0%, rgba(20,40,60,.7) 100%),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.07) 0 100px, rgba(0,0,0,0) 100px 240px),
+      linear-gradient(180deg, #4a7a96 0%, #1e3a52 100%);
+  }
+  .sand {
+    background:
+      linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(60,30,15,.75) 100%),
+      linear-gradient(180deg, #b87c46 0%, #5a3418 100%);
+  }
+
+  /* FIRE smoke clouds */
+  .smoke {
+    background:
+      radial-gradient(60% 80% at 20% 50%, rgba(20,15,10,.7), transparent 60%),
+      radial-gradient(70% 90% at 70% 30%, rgba(40,20,10,.55), transparent 65%),
+      radial-gradient(50% 70% at 90% 70%, rgba(10,5,3,.6), transparent 65%);
+  }
+  .glow-fire {
+    background:
+      radial-gradient(60% 60% at 40% 90%, rgba(255,130,40,.65), transparent 60%),
+      radial-gradient(50% 50% at 75% 100%, rgba(255,90,30,.55), transparent 60%);
+    mix-blend-mode: screen;
+  }
+
+  /* COLUMN SHAPES — simple rectangles for silhouettes */
+  .col-row { display:flex; gap: 80px; align-items:flex-end; justify-content:center; }
+  .col {
+    width: 56px;
+    background: linear-gradient(90deg, #1a0f08 0%, #2a1f14 50%, #1a0f08 100%);
+    position: relative;
+  }
+  .col::before, .col::after {
+    content:""; position:absolute; left:-10px; right:-10px; height:18px;
+    background: linear-gradient(90deg, #0f0a05 0%, #1f1810 50%, #0f0a05 100%);
+  }
+  .col::before { top:0; }
+  .col::after  { bottom:0; }
+
+  /* CITY SILHOUETTE TROY */
+  .skyline-troy {
+    height: 200px;
+    background:
+      linear-gradient(90deg,
+        transparent 0%, transparent 4%,
+        #0a0604 4%, #0a0604 9%,
+        transparent 9%, transparent 12%,
+        #0a0604 12%, #0a0604 18%,
+        transparent 18%, transparent 22%,
+        #0a0604 22%, #0a0604 26%,
+        transparent 26%, transparent 30%,
+        #0a0604 30%, #0a0604 38%,
+        transparent 38%, transparent 42%,
+        #0a0604 42%, #0a0604 48%,
+        transparent 48%, transparent 52%,
+        #0a0604 52%, #0a0604 60%,
+        transparent 60%, transparent 64%,
+        #0a0604 64%, #0a0604 70%,
+        transparent 70%, transparent 74%,
+        #0a0604 74%, #0a0604 82%,
+        transparent 82%, transparent 86%,
+        #0a0604 86%, #0a0604 92%,
+        transparent 92%);
+    background-position: bottom;
+    background-repeat: no-repeat;
+  }
+
+  /* MOUNTAIN SILHOUETTES — clip-path triangles */
+  .mountain {
+    position: absolute;
+    bottom: 0;
+    height: 40%;
+    background: #0a0604;
+    clip-path: polygon(0 100%, 8% 60%, 16% 78%, 24% 40%, 34% 70%, 44% 35%, 56% 65%, 68% 30%, 78% 55%, 88% 38%, 100% 70%, 100% 100%);
+  }
+  .mountain.layer-back {
+    height: 30%;
+    background: rgba(20,12,8,.65);
+    clip-path: polygon(0 100%, 6% 70%, 18% 50%, 32% 65%, 46% 45%, 60% 60%, 74% 38%, 86% 55%, 100% 45%, 100% 100%);
+  }
+  .mountain.layer-far {
+    height: 22%;
+    background: rgba(50,30,18,.45);
+    clip-path: polygon(0 100%, 10% 80%, 22% 65%, 38% 75%, 54% 55%, 68% 70%, 82% 60%, 100% 75%, 100% 100%);
+  }
+
+  /* SHIP silhouette */
+  .ship {
+    position: absolute;
+    width: 280px; height: 130px;
+  }
+  .ship .hull {
+    position:absolute; left:0; right:0; bottom:0; height: 36px;
+    background: #0a0604;
+    clip-path: polygon(0 0, 100% 0, 92% 100%, 8% 100%);
+  }
+  .ship .mast {
+    position:absolute; left: 50%; bottom: 36px; width: 4px; height: 80px;
+    background: #0a0604; transform: translateX(-50%);
+  }
+  .ship .sail {
+    position:absolute; left: 50%; bottom: 50px; width: 90px; height: 70px;
+    background: #1a0f08;
+    transform: translateX(-50%) skewX(-6deg);
+  }
+
+  /* PYRE flame for Carthage */
+  .pyre {
+    position:absolute;
+    width: 220px; height: 240px;
+  }
+  .pyre .base { position:absolute; bottom:0; left:0; right:0; height: 30px; background: #1a0f08; }
+  .pyre .flame {
+    position:absolute; left:50%; bottom: 30px; width: 90px; height: 180px;
+    background: radial-gradient(ellipse at 50% 100%, #ffd17a 0%, #ff7a2a 35%, #b03220 65%, transparent 80%);
+    transform: translateX(-50%);
+    filter: blur(2px);
+  }
+
+  /* SECTION LABEL CHIP */
+  .chip {
+    display: inline-flex; align-items:center; gap: 12px;
+    padding: 8px 18px;
+    border: 1px solid rgba(201,164,92,.7);
+    color: #c9a45c;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: .35em;
+    text-transform: uppercase;
+    background: rgba(13,10,7,.45);
+    backdrop-filter: blur(3px);
+  }
+  .chip .dot { width:6px; height:6px; background:#c9a45c; border-radius:9999px; }
+
+  /* CARD on dark for inline detail */
+  .relief-card {
+    background: rgba(13,10,7,.6);
+    border: 1px solid rgba(201,164,92,.25);
+    backdrop-filter: blur(6px);
+  }
+
+  /* DROP CAP */
+  .dropcap::first-letter {
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    font-size: 5.5em;
+    float:left;
+    line-height: .85;
+    padding: 6px 14px 0 0;
+    color: #7a1a1a;
+  }
+
+  /* fade-in reveal */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity .9s ease, transform .9s ease; }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  /* scroll indicator */
+  @keyframes scrollHint { 0%,100% { transform: translateY(0); opacity:.6;} 50% { transform: translateY(10px); opacity:1; } }
+  .scroll-hint { animation: scrollHint 2.2s ease-in-out infinite; }
+
+  /* sticky signature */
+  .topbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    backdrop-filter: blur(8px);
+    background: linear-gradient(180deg, rgba(13,10,7,.85), rgba(13,10,7,.3));
+    border-bottom: 1px solid rgba(201,164,92,.18);
+  }
+  .progress-bar {
+    position: fixed; top: 0; left: 0; height: 2px;
+    background: linear-gradient(90deg, #c9a45c, #7a1a1a);
+    z-index: 110;
+    width: 0%;
+    transition: width .1s linear;
+  }
+
+  /* selection */
+  ::selection { background: #7a1a1a; color: #ede3d2; }
+</style>
+
+</head>
+<body class="bg-notte text-travertino">
+
+<div class="progress-bar" id="progress"></div>
+
+<!-- ─── TOPBAR / SIGNATURE TOP ─── -->
+<div class="topbar">
+  <div class="max-w-7xl mx-auto px-6 md:px-10 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-4">
+      <div class="w-8 h-8 border border-oropallido text-oropallido font-cap text-[11px] tracking-trajan flex items-center justify-center">ED</div>
+      <div>
+        <div class="font-cap text-[10px] tracking-wider2 text-oropallido/70 leading-none">— Curato da</div>
+        <div class="font-cap text-[13px] tracking-trajan text-travertino mt-1">Elia Diego D'Anna</div>
+      </div>
+    </div>
+    <nav class="hidden lg:flex gap-5 font-cap text-[10px] tracking-wider2 uppercase text-travertino/80">
+      <a href="#hero" class="hover:text-oropallido">Æneis</a>
+      <a href="#contesto" class="hover:text-oropallido">Contesto</a>
+      <a href="#libro-i" class="hover:text-oropallido">I</a>
+      <a href="#libro-ii" class="hover:text-oropallido">II</a>
+      <a href="#libro-iii" class="hover:text-oropallido">III</a>
+      <a href="#libro-iv" class="hover:text-oropallido">IV</a>
+      <a href="#pietas-furor" class="hover:text-oropallido">Pietas/Furor</a>
+      <a href="#programma" class="hover:text-oropallido">Augusto</a>
+      <a href="#bibliografia" class="hover:text-oropallido">Bibliografia</a>
+    </nav>
+    <div class="hidden md:block font-mono text-[10px] tracking-widest text-travertino/40">MMXXVI · I—IV</div>
+  </div>
+</div>
+
+<!-- ──────────────────────────────────────────────────────── -->
+<!-- ─── HERO PARALLAX ─── -->
+<!-- ──────────────────────────────────────────────────────── -->
+<section id="hero" class="parallax min-h-[110vh] flex items-center justify-center">
+  <!-- back: sky gradient -->
+  <div class="layer sky-hero" data-speed="0.05"></div>
+
+  <!-- sun disc -->
+  <div class="layer flex items-center justify-center" data-speed="0.18">
+    <div class="sun-disc" style="margin-top: -8vh"></div>
+  </div>
+
+  <!-- far mountains -->
+  <div class="layer" data-speed="0.28">
+    <div class="mountain layer-far w-full"></div>
+  </div>
+
+  <!-- mid mountains -->
+  <div class="layer" data-speed="0.42">
+    <div class="mountain layer-back w-full"></div>
+  </div>
+
+  <!-- near columns silhouette -->
+  <div class="layer flex items-end justify-center pb-0" data-speed="0.6">
+    <div class="col-row w-full max-w-6xl pb-0" style="height: 60vh">
+      <div class="col" style="height:60vh"></div>
+      <div class="col" style="height:60vh"></div>
+      <div class="col" style="height:60vh"></div>
+      <div class="col" style="height:60vh"></div>
+      <div class="col" style="height:60vh"></div>
+      <div class="col" style="height:60vh"></div>
+    </div>
+  </div>
+
+  <!-- haze/dust foreground -->
+  <div class="layer pointer-events-none" data-speed="0.75" style="background: radial-gradient(60% 50% at 50% 100%, rgba(245,180,90,.35), transparent 60%);"></div>
+
+  <!-- CONTENT -->
+  <div class="content text-center px-6 max-w-5xl mx-auto pt-24">
+    <div class="hr-laurel mb-8">— Publius Vergilius Maro —</div>
+
+    <h1 class="font-cap font-semibold text-travertino leading-[0.95] tracking-[0.05em] text-[18vw] md:text-[10vw] lg:text-[160px]"
+        style="text-shadow: 0 4px 30px rgba(0,0,0,.6), 0 1px 0 rgba(255,220,170,.2);">
+      ÆNEIS
+    </h1>
+
+    <div class="mt-4 flex items-center justify-center gap-5 text-oropallido font-cap tracking-trajan text-sm md:text-base">
+      <span>·  LIBER&nbsp;I  ·</span><span>LIBER&nbsp;II  ·</span><span>LIBER&nbsp;III  ·</span><span>LIBER&nbsp;IV  ·</span>
+    </div>
+
+    <p class="mt-10 font-serif italic text-xl md:text-2xl text-travertino/90 max-w-3xl mx-auto">
+      «Arma virumque cano, Troiæ qui primus ab oris<br/>Italiam, fato profugus, Laviniaque venit litora …»
+    </p>
+
+    <div class="mt-12 hr-laurel max-w-md mx-auto">— I primi quattro libri —</div>
+
+    <a href="#prologo" class="mt-14 inline-flex flex-col items-center gap-3 text-oropallido scroll-hint group">
+      <span class="font-cap text-[11px] tracking-wider2 uppercase">Discendi</span>
+      <span class="w-px h-12 bg-gradient-to-b from-oropallido to-transparent"></span>
+    </a>
+  </div>
+</section>
+
+<!-- ──────────────────────────────────────────────────────── -->
+<!-- ─── PROLOGO ─── -->
+<!-- ──────────────────────────────────────────────────────── -->
+<section id="prologo" class="paper text-inchiostro relative overflow-hidden">
+  <div class="max-w-5xl mx-auto px-6 md:px-10 py-28 md:py-36 reveal">
+    <div class="flex items-center gap-4 mb-8">
+      <span class="text-ossangue font-cap text-[11px] tracking-wider2 uppercase">— Prologo</span>
+      <span class="flex-1 h-px bg-inchiostro/20"></span>
+      <span class="font-mono text-[10px] tracking-widest text-piombo">29–19 a.C.</span>
+    </div>
+    <h2 class="font-cap font-medium text-4xl md:text-5xl lg:text-6xl leading-[1.1] tracking-[0.02em] text-inchiostro">
+      Come Virgilio trasformò<br/>il mito in <span class="text-ossangue italic font-normal">storia di Roma</span>.
+    </h2>
+
+    <div class="mt-12 grid md:grid-cols-12 gap-10">
+      <div class="md:col-span-7">
+        <p class="dropcap text-lg leading-relaxed text-porfido/90">
+          Nei dieci anni successivi alla battaglia di Azio, mentre Ottaviano stabilizzava il principato, Virgilio compose i primi quattro libri dell'Eneide come un'unica grande macchina di <em>storicizzazione</em>: il mito troiano non è più ornamento, ma <em>causa prima</em> della storia romana. Il viaggio di Enea diventa il preludio strutturale dell'<em>urbs</em> e dell'<em>orbis</em> di Augusto.
+        </p>
+        <p class="mt-5 text-porfido/90 text-lg leading-relaxed">
+          Profezie <em>ex eventu</em>, ekphrasis monumentali, <em>correctio</em> dei modelli omerici, eziologie geografiche: ogni dispositivo poetico salda il <em>fatum</em> mitico al tempo storico romano.
+        </p>
+      </div>
+      <aside class="md:col-span-5 space-y-5">
+        <div class="border-l-2 border-ossangue pl-5 py-3">
+          <div class="font-cap text-[11px] tracking-wider2 text-ossangue uppercase mb-1">— Pietas</div>
+          <div class="text-porfido/85 leading-snug">Sacrificio dei legami privati al bene collettivo. Enea abbandona Didone, lascia Troia, vincola il proprio cuore al <em>fatum</em>.</div>
+        </div>
+        <div class="border-l-2 border-ossangue pl-5 py-3">
+          <div class="font-cap text-[11px] tracking-wider2 text-ossangue uppercase mb-1">— Furor</div>
+          <div class="text-porfido/85 leading-snug">La forza che si oppone al destino. È il <em>Furor impius</em> incatenato del libro I — sconfitto, mai eliminato.</div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────────────────────────────────────────── -->
+<!-- ─── CONTESTO STORICO 29–19 a.C. ─── -->
+<!-- ──────────────────────────────────────────────────────── -->
+<section id="contesto" class="parallax min-h-[110vh] bg-notte">
+  <div class="layer" data-speed="0.06"
+    style="background: linear-gradient(180deg, #0f0a07 0%, #1a120a 40%, #2a1a10 80%, #0f0a07 100%);"></div>
+  <!-- decorative timeline marks -->
+  <div class="layer pointer-events-none" data-speed="0.2"
+    style="background: repeating-linear-gradient(90deg, rgba(201,164,92,.08) 0 1px, transparent 1px 90px);"></div>
+  <div class="layer pointer-events-none" data-speed="0.4"
+    style="background: radial-gradient(60% 40% at 50% 50%, rgba(122,26,26,.12), transparent 70%);"></div>
+
+  <div class="content max-w-6xl mx-auto px-6 md:px-12 py-32 relative">
+    <div class="hr-laurel mb-10">— Contesto storico</div>
+    <h2 class="font-cap font-medium text-4xl md:text-5xl lg:text-6xl text-travertino leading-[1.05] tracking-[0.02em] max-w-4xl">
+      Dieci anni dopo Azio:<br/>
+      <span class="italic font-normal text-oropallido">la composizione dell'Eneide.</span>
+    </h2>
+
+    <div class="mt-12 grid md:grid-cols-12 gap-10">
+      <div class="md:col-span-7 reveal">
+        <p class="text-travertino/90 text-lg leading-relaxed">
+          L'Eneide fu composta nei dieci anni successivi alla battaglia di Azio (settembre 31 a.C.), durante la stabilizzazione del principato. Augusto ottenne il titolo nel 27 a.C., quando Virgilio aveva già avviato la composizione: il poema iniziò nel <strong>29 a.C.</strong>, subito dopo il completamento delle <em>Georgiche</em> — che Ottaviano ascoltò a Napoli prima di partire per il triplice trionfo — e fu interrotto dalla morte del poeta nel <strong>19 a.C.</strong> a Brindisi.
+        </p>
+        <p class="mt-5 text-travertino/85 leading-relaxed">
+          La <em>Vita Vergilii</em> di Donato attesta letture private dei libri II, IV e VI alla presenza di Augusto e di Ottavia. Il poema fu pubblicato postumo, contro la volontà testamentaria di Virgilio, per ordine di Augusto e a cura di L. Vario Rufo e Plozio Tucca.
+        </p>
+        <p class="mt-5 text-travertino/85 leading-relaxed">
+          Il rapporto Virgilio–Mecenate–Augusto, mediato dal circolo dei poeti augustei (Orazio, Properzio, Tibullo), è cruciale: la stessa metafora del <em>vates</em> — sacerdote-poeta — informa parallelamente il <em>Carmen Sæculare</em> (17 a.C.) e l'<em>Aeneis</em>.
+        </p>
+
+        <div class="mt-8 relief-card p-6 border-oropallido/30">
+          <p class="font-serif italic text-xl md:text-2xl text-travertino leading-snug">
+            «<em>Cedite Romani scriptores, cedite Grai:<br/>
+            nescio quid maius nascitur Iliade.</em>»
+          </p>
+          <div class="mt-3 font-mono text-[10px] tracking-widest text-oropallido/60">— Properzio, II 34, 65–66</div>
+        </div>
+      </div>
+
+      <!-- TIMELINE -->
+      <div class="md:col-span-5 reveal">
+        <div class="relief-card p-7">
+          <div class="font-cap text-[11px] tracking-wider2 uppercase text-oropallido mb-5">— Cronologia essenziale</div>
+          <ol class="space-y-4">
+            <li class="flex gap-4">
+              <span class="font-mono text-oropallido text-[12px] w-20 shrink-0 pt-1">31 a.C.</span>
+              <span class="text-travertino/85 text-[15px] leading-snug">Battaglia di Azio: Ottaviano sconfigge Antonio e Cleopatra.</span>
+            </li>
+            <li class="flex gap-4">
+              <span class="font-mono text-oropallido text-[12px] w-20 shrink-0 pt-1">29 a.C.</span>
+              <span class="text-travertino/85 text-[15px] leading-snug">Triplice trionfo di Ottaviano. Virgilio comincia l'<em>Eneide</em>.</span>
+            </li>
+            <li class="flex gap-4">
+              <span class="font-mono text-oropallido text-[12px] w-20 shrink-0 pt-1">28 a.C.</span>
+              <span class="text-travertino/85 text-[15px] leading-snug">Restauro di 82 templi (<em>Res Gestae</em> 20.4). Tempio di Apollo Palatino (9 ottobre).</span>
+            </li>
+            <li class="flex gap-4">
+              <span class="font-mono text-oropallido text-[12px] w-20 shrink-0 pt-1">27 a.C.</span>
+              <span class="text-travertino/85 text-[15px] leading-snug">Ottaviano ottiene il titolo di Augustus.</span>
+            </li>
+            <li class="flex gap-4">
+              <span class="font-mono text-oropallido text-[12px] w-20 shrink-0 pt-1">18 a.C.</span>
+              <span class="text-travertino/85 text-[15px] leading-snug"><em>Lex Iulia de maritandis ordinibus</em>: l'amore come funzione politica.</span>
+            </li>
+            <li class="flex gap-4">
+              <span class="font-mono text-oropallido text-[12px] w-20 shrink-0 pt-1">17 a.C.</span>
+              <span class="text-travertino/85 text-[15px] leading-snug"><em>Carmen Sæculare</em> di Orazio: il programma augusteo in versi.</span>
+            </li>
+            <li class="flex gap-4">
+              <span class="font-mono text-oropallido text-[12px] w-20 shrink-0 pt-1">19 a.C.</span>
+              <span class="text-travertino/85 text-[15px] leading-snug">Morte di Virgilio a Brindisi. <em>Eneide</em> pubblicata postuma.</span>
+            </li>
+            <li class="flex gap-4">
+              <span class="font-mono text-oropallido text-[12px] w-20 shrink-0 pt-1">13–9 a.C.</span>
+              <span class="text-travertino/85 text-[15px] leading-snug">Costruzione e dedica dell'Ara Pacis Augustæ.</span>
+            </li>
+            <li class="flex gap-4">
+              <span class="font-mono text-oropallido text-[12px] w-20 shrink-0 pt-1">2 a.C.</span>
+              <span class="text-travertino/85 text-[15px] leading-snug">Inaugurazione del Forum Augustum: 108 <em>summi viri</em> da Enea a Cesare.</span>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────────────────────────────────────────── -->
+<!-- ─── FONTI PRE-VIRGILIANE ─── -->
+<!-- ──────────────────────────────────────────────────────── -->
+<section id="fonti" class="paper text-inchiostro py-28 md:py-36 relative overflow-hidden">
+  <div class="max-w-6xl mx-auto px-6 md:px-10 reveal">
+    <div class="flex items-center gap-4 mb-8">
+      <span class="text-ossangue font-cap text-[11px] tracking-wider2 uppercase">— Genealogia del mito</span>
+      <span class="flex-1 h-px bg-inchiostro/20"></span>
+      <span class="font-mono text-[10px] tracking-widest text-piombo">prima di Virgilio</span>
+    </div>
+    <h2 class="font-cap font-medium text-4xl md:text-5xl lg:text-6xl leading-[1.1] tracking-[0.02em] text-inchiostro max-w-4xl">
+      Le fonti pre-virgiliane<br/>della leggenda di <span class="text-ossangue italic font-normal">Enea</span>.
+    </h2>
+
+    <p class="mt-10 max-w-3xl text-porfido/90 text-lg leading-relaxed">
+      La leggenda di Enea profugo era ben attestata prima di Virgilio. La <em>novità</em> dell'Eneide non sta dunque nel materiale leggendario, ma nella sua <em>configurazione teleologica</em>: il poeta sceglie tra le varianti con cura ideologica, scartando le versioni di un Enea che resta a difendere la rocca (Quinto di Smirne) o di un Enea collaboratore dei Greci.
+    </p>
+
+    <div class="mt-14 grid md:grid-cols-2 gap-12">
+      <!-- GRECHE -->
+      <div>
+        <div class="font-cap text-sm tracking-wider2 text-ossangue mb-5">— Fonti greche</div>
+        <div class="space-y-5">
+          <div class="border-l-2 border-oropallido pl-5 py-1">
+            <div class="font-cap text-base text-inchiostro">Stesicoro</div>
+            <div class="text-porfido/80 text-[15px] leading-snug mt-1"><em>Iliupersis</em>, frammento sulla Tabula Iliaca.</div>
+          </div>
+          <div class="border-l-2 border-oropallido pl-5 py-1">
+            <div class="font-cap text-base text-inchiostro">Ellanico di Lesbo</div>
+            <div class="text-porfido/80 text-[15px] leading-snug mt-1">FGrH 4 F 31 — prima saldatura mitica con il Lazio.</div>
+          </div>
+          <div class="border-l-2 border-oropallido pl-5 py-1">
+            <div class="font-cap text-base text-inchiostro">Timeo di Tauromenio</div>
+            <div class="text-porfido/80 text-[15px] leading-snug mt-1">FGrH 566 F 59 — sincronismi fra fondazione di Roma e Cartagine.</div>
+          </div>
+          <div class="border-l-2 border-oropallido pl-5 py-1">
+            <div class="font-cap text-base text-inchiostro">Licofrone</div>
+            <div class="text-porfido/80 text-[15px] leading-snug mt-1"><em>Alexandra</em> — profezia oscura su Enea fondatore.</div>
+          </div>
+          <div class="border-l-2 border-oropallido pl-5 py-1">
+            <div class="font-cap text-base text-inchiostro">Dionigi di Alicarnasso</div>
+            <div class="text-porfido/80 text-[15px] leading-snug mt-1"><em>Antiquitates Romanae</em> I — composte negli stessi anni dell'Eneide: la più sistematica raccolta sopravvissuta delle varianti del mito.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ROMANE -->
+      <div>
+        <div class="font-cap text-sm tracking-wider2 text-ossangue mb-5">— Fonti romane</div>
+        <div class="space-y-5">
+          <div class="border-l-2 border-oropallido pl-5 py-1">
+            <div class="font-cap text-base text-inchiostro">Nevio · fine III a.C.</div>
+            <div class="text-porfido/80 text-[15px] leading-snug mt-1"><em>Bellum Pœnicum</em>: probabile incontro Enea–Didone (Servio <em>ad Aen.</em> 4.9). Secondo Macrobio (<em>Sat.</em> 6.2.31), Virgilio dipende ampiamente da Nevio per la tempesta del libro I.</div>
+          </div>
+          <div class="border-l-2 border-oropallido pl-5 py-1">
+            <div class="font-cap text-base text-inchiostro">Ennio · II a.C.</div>
+            <div class="text-porfido/80 text-[15px] leading-snug mt-1"><em>Annales</em>: saldatura genealogica Enea → Romolo (Enea nonno di Romolo); fonte di echi formulari e omerizzanti.</div>
+          </div>
+          <div class="border-l-2 border-oropallido pl-5 py-1">
+            <div class="font-cap text-base text-inchiostro">Catone il Censore · II a.C.</div>
+            <div class="text-porfido/80 text-[15px] leading-snug mt-1"><em>Origines</em> (frr. 6–17): Enea sbarca nel Lazio, alleato di Latino contro Turno.</div>
+          </div>
+          <div class="border-l-2 border-oropallido pl-5 py-1">
+            <div class="font-cap text-base text-inchiostro">Varrone</div>
+            <div class="text-porfido/80 text-[15px] leading-snug mt-1"><em>De gente populi Romani</em>, <em>Res divinae</em>: probabile fonte di numerose eziologie virgiliane.</div>
+          </div>
+          <div class="border-l-2 border-oropallido pl-5 py-1">
+            <div class="font-cap text-base text-inchiostro">Livio</div>
+            <div class="text-porfido/80 text-[15px] leading-snug mt-1"><em>Ab Urbe Condita</em> I, in composizione contemporaneamente all'Eneide: la versione «prosastica» canonica.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-14 relief-card bg-inchiostro/5 border-inchiostro/10 p-6 md:p-8">
+      <div class="font-cap text-[11px] tracking-wider2 uppercase text-ossangue mb-3">— Frammento neviano</div>
+      <p class="font-serif italic text-xl text-porfido leading-snug">
+        «<em>Blande et docte percontat, Æneā quo pacto<br/>Troiam urbem liquerit.</em>»
+      </p>
+      <p class="mt-3 text-porfido/75 text-[15px] leading-relaxed">
+        «Con blandizie e sapienza si informa sul modo in cui Enea / abbia lasciato Troia.» Spesso ricondotto a un dialogo già nel poema neviano fra l'eroe e un'interlocutrice africana — primo abbozzo, forse, dell'incontro con Didone.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────────────────────────────────────────── -->
+<!-- ─── LIBRO I — TEMPESTA ─── -->
+<!-- ──────────────────────────────────────────────────────── -->
+<section id="libro-i" class="parallax min-h-[150vh]">
+  <!-- back: stormy sky -->
+  <div class="layer sky-tempest" data-speed="0.08"></div>
+
+  <!-- distant rain veil -->
+  <div class="layer" data-speed="0.2"
+       style="background: repeating-linear-gradient(85deg, rgba(255,255,255,.04) 0 1px, transparent 1px 4px); opacity:.5;"></div>
+
+  <!-- waves -->
+  <div class="layer" data-speed="0.35" style="top: 55%;">
+    <div class="absolute inset-0 sea"></div>
+  </div>
+
+  <!-- ship -->
+  <div class="layer flex items-center justify-end pr-[8%]" data-speed="0.5" style="top: 50%; bottom: 20%;">
+    <div class="ship">
+      <div class="hull"></div>
+      <div class="mast"></div>
+      <div class="sail"></div>
+    </div>
+  </div>
+
+  <!-- foreground wave dark -->
+  <div class="layer" data-speed="0.7" style="top: 80%;">
+    <div class="absolute inset-0" style="background: linear-gradient(180deg, transparent, rgba(0,0,0,.85)); "></div>
+  </div>
+
+  <div class="content max-w-7xl mx-auto px-6 md:px-12 pt-32 pb-40 relative">
+    <div class="grid md:grid-cols-12 gap-8 md:gap-12 items-start">
+      <div class="md:col-span-2">
+        <div class="roman-num text-[110px] md:text-[160px]">I.</div>
+      </div>
+      <div class="md:col-span-10 reveal">
+        <div class="chip mb-6"><span class="dot"></span>Liber Primus</div>
+        <h2 class="font-cap font-medium text-4xl md:text-6xl lg:text-7xl text-travertino leading-[1.05] tracking-[0.02em]"
+            style="text-shadow: 0 4px 20px rgba(0,0,0,.5);">
+          La Tempesta &amp;<br/>
+          <span class="italic font-normal text-oropallido">la Profezia di Giove</span>
+        </h2>
+        <p class="mt-8 max-w-2xl text-travertino/90 text-lg md:text-xl leading-relaxed">
+          Giunone scatena i venti come Poseidone nell'<em>Odissea</em>. Ma Nettuno li placa con un cenno — la natura non è caos, obbedisce a un <em>imperium</em>. Il <em>pius vir</em> che seda la sommossa è il ritratto trasparente del <em>princeps</em> dopo Azio.
+        </p>
+      </div>
+    </div>
+
+    <!-- floating relief cards -->
+    <div class="mt-24 grid md:grid-cols-3 gap-6 reveal">
+      <div class="relief-card p-7">
+        <div class="font-cap text-[11px] tracking-wider2 uppercase text-oropallido mb-3">— Profezia di Giove</div>
+        <p class="font-serif italic text-travertino/90 leading-relaxed text-lg">
+          «<em>His ego nec metas rerum nec tempora pono: imperium sine fine dedi.</em>»
+        </p>
+        <div class="mt-3 font-mono text-[10px] tracking-widest text-oropallido/60">Aen. I, 278–279</div>
+        <p class="mt-5 text-travertino/70 leading-relaxed text-[15px]">
+          Trent'anni di Ascanio, trecento di Alba Longa, mille di Roma: trenta versi che comprimono un millennio.
+        </p>
+      </div>
+      <div class="relief-card p-7">
+        <div class="font-cap text-[11px] tracking-wider2 uppercase text-oropallido mb-3">— Ekphrasis</div>
+        <p class="font-serif italic text-travertino/90 leading-relaxed text-lg">
+          «<em>Sunt lacrimæ rerum et mentem mortalia tangunt.</em>»
+        </p>
+        <div class="mt-3 font-mono text-[10px] tracking-widest text-oropallido/60">Aen. I, 462</div>
+        <p class="mt-5 text-travertino/70 leading-relaxed text-[15px]">
+          Le scene troiane sul tempio di Giunone: il mito è già monumento, già storia canonizzata.
+        </p>
+      </div>
+      <div class="relief-card p-7">
+        <div class="font-cap text-[11px] tracking-wider2 uppercase text-oropallido mb-3">— Furor Impius</div>
+        <p class="font-serif italic text-travertino/90 leading-relaxed text-lg">
+          «<em>Claudentur Belli portæ; Furor impius intus … fremet horridus ore cruento.</em>»
+        </p>
+        <div class="mt-3 font-mono text-[10px] tracking-widest text-oropallido/60">Aen. I, 294–296</div>
+        <p class="mt-5 text-travertino/70 leading-relaxed text-[15px]">
+          Le porte di Giano si chiudono. Augusto incatena il Furore — ma non lo distrugge.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────────────────────────────────────────── -->
+<!-- ─── LA DOPPIA VOCE / HARVARD SCHOOL ─── -->
+<!-- ──────────────────────────────────────────────────────── -->
+<section id="doppia-voce" class="paper text-inchiostro py-28 md:py-36 relative overflow-hidden">
+  <div class="max-w-6xl mx-auto px-6 md:px-10 reveal">
+    <div class="flex items-center gap-4 mb-8">
+      <span class="text-ossangue font-cap text-[11px] tracking-wider2 uppercase">— Il dibattito novecentesco</span>
+      <span class="flex-1 h-px bg-inchiostro/20"></span>
+      <span class="font-mono text-[10px] tracking-widest text-piombo">1903 – oggi</span>
+    </div>
+
+    <h2 class="font-cap font-medium text-4xl md:text-5xl lg:text-6xl leading-[1.1] tracking-[0.02em] text-inchiostro max-w-4xl">
+      «Una voce pubblica del trionfo,<br/>una voce privata del <span class="text-ossangue italic font-normal">rimpianto.</span>»
+    </h2>
+    <div class="mt-4 font-cap text-[11px] tracking-wider2 uppercase text-piombo">— Adam Parry, <em>Arion</em> 2 (1963), 66–80</div>
+
+    <p class="mt-10 max-w-3xl text-porfido/90 text-lg leading-relaxed">
+      Dal Servius <em>ad Aen.</em> 2.557 fino alla <em>Harvard School</em> e alla sintesi italiana di La Penna, Conte, Barchiesi, Casali, è ormai assodato che il poema fa convivere celebrazione augustea e coscienza tragica. La critica novecentesca si è divisa in tre fronti.
+    </p>
+
+    <div class="mt-14 grid md:grid-cols-3 gap-1 bg-inchiostro/10">
+      <!-- OTTIMISTICA -->
+      <div class="bg-pergamena p-7">
+        <div class="font-cap text-[10px] tracking-wider2 text-ossangue uppercase mb-3">— Lettura celebrativa / europea</div>
+        <h3 class="font-cap text-lg text-inchiostro leading-tight mb-4">Eneide come trionfo dell'imperium</h3>
+        <ul class="space-y-2 text-porfido/85 text-[14px] leading-snug">
+          <li><strong>R. Heinze</strong>, <em>Virgils epische Technik</em>, Leipzig 1903.</li>
+          <li><strong>V. Pöschl</strong>, <em>Die Dichtkunst Virgils</em>, 1950.</li>
+          <li><strong>F. Klingner</strong>, <em>Virgil. Bucolica, Georgica, Aeneis</em>, Zürich 1967.</li>
+          <li><strong>K. Galinsky</strong>, <em>Augustan Culture</em>, Princeton 1996.</li>
+          <li><strong>P. Hardie</strong>, <em>Virgil's Aeneid: Cosmos and Imperium</em>, Oxford 1986.</li>
+        </ul>
+        <p class="mt-5 text-porfido/75 text-[14px] italic leading-snug border-t border-inchiostro/15 pt-4">
+          «Any easy conclusion that the poet was at heart anti-Augustan is precluded by the depth and detail with which he develops the imperialist themes.» — Hardie 1986
+        </p>
+      </div>
+
+      <!-- HARVARD -->
+      <div class="bg-pergamena p-7">
+        <div class="font-cap text-[10px] tracking-wider2 text-ossangue uppercase mb-3">— Harvard School / pessimistica</div>
+        <h3 class="font-cap text-lg text-inchiostro leading-tight mb-4">La voce del rimpianto</h3>
+        <ul class="space-y-2 text-porfido/85 text-[14px] leading-snug">
+          <li><strong>R. A. Brooks</strong>, 1953 (precursore).</li>
+          <li><strong>A. Parry</strong>, «The Two Voices of Virgil's Aeneid», 1963.</li>
+          <li><strong>W. Clausen</strong>, «An Interpretation of the Aeneid», <em>HSCP</em> 68 (1964).</li>
+          <li><strong>M. Putnam</strong>, <em>The Poetry of the Aeneid</em>, Harvard 1965.</li>
+          <li><strong>W. R. Johnson</strong>, <em>Darkness Visible</em>, Berkeley 1976.</li>
+          <li><strong>R. O. A. M. Lyne</strong>, <em>Further Voices in Vergil's Aeneid</em>, Oxford 1987.</li>
+        </ul>
+        <p class="mt-5 text-porfido/75 text-[14px] italic leading-snug border-t border-inchiostro/15 pt-4">
+          La <em>pietas</em> vince — ma il prezzo è Didone, Turno, Amata. Il poema è dialogico, non monologico.
+        </p>
+      </div>
+
+      <!-- SINTESI ITALIANA -->
+      <div class="bg-pergamena p-7">
+        <div class="font-cap text-[10px] tracking-wider2 text-ossangue uppercase mb-3">— Sintesi italiana</div>
+        <h3 class="font-cap text-lg text-inchiostro leading-tight mb-4">L'integrazione difficile</h3>
+        <ul class="space-y-2 text-porfido/85 text-[14px] leading-snug">
+          <li><strong>A. La Penna</strong>, <em>L'impossibile giustificazione della storia</em>, Laterza 2005.</li>
+          <li><strong>G. B. Conte</strong>, <em>Memoria dei poeti e sistema letterario</em>, Einaudi 1974.</li>
+          <li><strong>G. B. Conte</strong>, <em>Virgilio. L'epica del sentimento</em>, Einaudi 2002.</li>
+          <li><strong>A. Barchiesi</strong>, <em>La traccia del modello</em>, Pisa 1984.</li>
+          <li><strong>S. Casali</strong>, <em>Virgilio: guida all'Eneide</em>, Carocci 2023.</li>
+          <li><strong>E. Narducci</strong>, <em>La provvidenza crudele</em>, Pisa 1979.</li>
+        </ul>
+        <p class="mt-5 text-porfido/75 text-[14px] italic leading-snug border-t border-inchiostro/15 pt-4">
+          La «pia rassegnazione» del poeta dinanzi all'impossibilità di giustificare moralmente la storia. La celebrazione di Augusto convive con la coscienza tragica.
+        </p>
+      </div>
+    </div>
+
+    <!-- HARDIE focus -->
+    <div class="mt-16 relief-card bg-inchiostro/5 border-inchiostro/10 p-8 md:p-10 grid md:grid-cols-12 gap-8">
+      <div class="md:col-span-4">
+        <div class="font-cap text-[11px] tracking-wider2 uppercase text-ossangue">— Focus</div>
+        <h3 class="font-cap text-2xl md:text-3xl text-inchiostro mt-2 leading-tight">Hardie e l'epica cosmico-imperiale</h3>
+        <div class="mt-3 font-mono text-[10px] tracking-widest text-piombo">Oxford 1986</div>
+      </div>
+      <div class="md:col-span-8 text-porfido/90 leading-relaxed">
+        <p>
+          <em>Virgil's Aeneid: Cosmos and Imperium</em> ha rifondato la lettura ideologica del poema mostrando come la corrispondenza <strong>orbis / urbs</strong> — fondata sull'allegoria filosofica e sull'iperbole epica derivata da Lucrezio — costituisca il dispositivo profondo per cui l'impero romano si storicizza <em>cosmicamente</em>.
+        </p>
+        <p class="mt-4">
+          La tempesta del libro I, letta da Hardie come <em>gigantomachia</em>, è già allegoria di cosmo augusteo contro le forze del caos: Antonio, Cleopatra, le guerre civili. L'impero romano non è un evento politico — è l'ordine stesso dell'universo.
+        </p>
+      </div>
+    </div>
+
+    <!-- Approcci recenti -->
+    <div class="mt-10 grid md:grid-cols-2 gap-8">
+      <div class="border-l-2 border-ossangue pl-5">
+        <div class="font-cap text-[11px] tracking-wider2 uppercase text-ossangue mb-2">— Approcci recenti (2000–2024)</div>
+        <p class="text-porfido/85 leading-relaxed">
+          S. Casali (2017, 2023), A. Cucchiarelli (2012, 2019), L. Morgan (<em>The Aesthetics of the Aeneid</em>, 2010), J. Hejduk (2009), A. Feldherr, A. Seider (<em>Memory in Vergil's Aeneid</em>, 2013) hanno spostato il dibattito dalla dicotomia ottimismo/pessimismo verso categorie come <em>memoria</em>, <em>fama</em>, <em>trauma</em>, <em>contesti culturali del lettore</em>.
+        </p>
+      </div>
+      <div class="border-l-2 border-ossangue pl-5">
+        <div class="font-cap text-[11px] tracking-wider2 uppercase text-ossangue mb-2">— Letture post-coloniali</div>
+        <p class="text-porfido/85 leading-relaxed">
+          D. Quint, <em>Epic and Empire</em>, Princeton 1993; J. Quinn, <em>In Search of the Phoenicians</em>, Princeton 2018: nuova prospettiva sulla rappresentazione di Didone, Cartagine e dell'alterità mediterranea. Ancora poco integrata con la tradizione filologica italiana.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────────────────────────────────────────── -->
+<!-- ─── LIBRO II — TROIA ─── -->
+<!-- ──────────────────────────────────────────────────────── -->
+<section id="libro-ii" class="parallax min-h-[150vh]">
+  <div class="layer sky-troy" data-speed="0.07"></div>
+
+  <!-- distant smoke -->
+  <div class="layer smoke" data-speed="0.22"></div>
+
+  <!-- city silhouette -->
+  <div class="layer flex items-end" data-speed="0.4" style="top: 50%;">
+    <div class="skyline-troy w-full"></div>
+  </div>
+
+  <!-- fire glow over city -->
+  <div class="layer glow-fire" data-speed="0.55" style="top: 60%;"></div>
+
+  <!-- floating embers (CSS) -->
+  <div class="layer pointer-events-none" data-speed="0.7">
+    <div class="absolute" style="left:10%; top:20%; width:3px; height:3px; background:#ffb066; border-radius:9999px; box-shadow: 0 0 8px #ff8a3a;"></div>
+    <div class="absolute" style="left:35%; top:42%; width:2px; height:2px; background:#ffd17a; border-radius:9999px; box-shadow: 0 0 6px #ff8a3a;"></div>
+    <div class="absolute" style="left:62%; top:18%; width:4px; height:4px; background:#ff8a3a; border-radius:9999px; box-shadow: 0 0 10px #ff8a3a;"></div>
+    <div class="absolute" style="left:82%; top:55%; width:3px; height:3px; background:#ffb066; border-radius:9999px; box-shadow: 0 0 8px #ff8a3a;"></div>
+    <div class="absolute" style="left:48%; top:70%; width:2px; height:2px; background:#ffd17a; border-radius:9999px; box-shadow: 0 0 6px #ff8a3a;"></div>
+  </div>
+
+  <div class="content max-w-7xl mx-auto px-6 md:px-12 pt-32 pb-40 relative">
+    <div class="grid md:grid-cols-12 gap-8 md:gap-12 items-start">
+      <div class="md:col-span-10 reveal order-2 md:order-1">
+        <div class="chip mb-6"><span class="dot"></span>Liber Secundus</div>
+        <h2 class="font-cap font-medium text-4xl md:text-6xl lg:text-7xl text-travertino leading-[1.05] tracking-[0.02em]"
+            style="text-shadow: 0 4px 20px rgba(0,0,0,.6);">
+          La Notte<br/>
+          <span class="italic font-normal text-oropallido">di Troia.</span>
+        </h2>
+        <p class="mt-8 max-w-2xl text-travertino/90 text-lg md:text-xl leading-relaxed">
+          Il cavallo, l'inganno di Sinone, le mura espugnate. La caduta dell'<em>urbs</em> diventa archetipo di ogni città distrutta dalle guerre civili: Perugia, Cartagine, Numanzia.
+        </p>
+      </div>
+      <div class="md:col-span-2 order-1 md:order-2 md:text-right">
+        <div class="roman-num text-[110px] md:text-[160px]">II.</div>
+      </div>
+    </div>
+
+    <!-- Priamo / Pompeo feature -->
+    <div class="mt-24 grid md:grid-cols-12 gap-8 reveal">
+      <div class="md:col-span-7 relief-card p-8 md:p-10">
+        <div class="font-cap text-[11px] tracking-wider2 uppercase text-oropallido mb-4">— Priamo / Pompeo</div>
+        <p class="font-serif italic text-2xl md:text-3xl text-travertino leading-snug">
+          «Iacet ingens litore truncus,<br/>avulsumque umeris caput<br/>et sine nomine corpus.»
+        </p>
+        <div class="mt-4 font-mono text-[10px] tracking-widest text-oropallido/60">Aen. II, 557–558</div>
+        <div class="mt-6 h-px bg-oropallido/20"></div>
+        <p class="mt-6 text-travertino/80 leading-relaxed">
+          Già Servio vi leggeva l'ombra di Pompeo Magno decapitato a Pelusio nel 48 a.C. — «<em>non magnus, sed ingens</em>». Un tronco sul litorale, esattamente come il corpo di Pompeo. Lucano, generazioni dopo, leggerà nel tronco di Pompeo <em>il</em> tronco di Priamo.
+        </p>
+      </div>
+      <div class="md:col-span-5 grid grid-cols-1 gap-4">
+        <div class="relief-card p-6">
+          <div class="font-cap text-[10px] tracking-wider2 uppercase text-oropallido mb-2">— Sinone</div>
+          <p class="text-travertino/80 text-[15px] leading-relaxed">Il cavallo entra: la <em>fides</em> tradita è il primo crollo di Ilio.</p>
+        </div>
+        <div class="relief-card p-6">
+          <div class="font-cap text-[10px] tracking-wider2 uppercase text-oropallido mb-2">— Morte di Priamo</div>
+          <p class="text-travertino/80 text-[15px] leading-relaxed">Il re ucciso all'altare di Giove, decapitato, abbandonato sul litorale.</p>
+        </div>
+        <div class="relief-card p-6">
+          <div class="font-cap text-[10px] tracking-wider2 uppercase text-oropallido mb-2">— Venere rivelatrice</div>
+          <p class="text-travertino/80 text-[15px] leading-relaxed">Gli dèi smantellano Troia: Enea può lasciare la città senza tradire.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────────────────────────────────────────── -->
+<!-- ─── URBS CAPTA — archetipo della violenza romana ─── -->
+<!-- ──────────────────────────────────────────────────────── -->
+<section id="urbs-capta" class="paper text-inchiostro py-28 md:py-36 relative overflow-hidden">
+  <div class="max-w-6xl mx-auto px-6 md:px-10 reveal">
+    <div class="flex items-center gap-4 mb-8">
+      <span class="text-ossangue font-cap text-[11px] tracking-wider2 uppercase">— Approfondimento sul libro II</span>
+      <span class="flex-1 h-px bg-inchiostro/20"></span>
+      <span class="font-mono text-[10px] tracking-widest text-piombo">Aen. II, 506–558</span>
+    </div>
+
+    <h2 class="font-cap font-medium text-4xl md:text-5xl lg:text-6xl leading-[1.1] tracking-[0.02em] text-inchiostro max-w-4xl">
+      <em class="font-normal">Urbs capta:</em><br/>
+      l'archetipo della <span class="text-ossangue italic font-normal">violenza civile.</span>
+    </h2>
+
+    <p class="mt-10 max-w-3xl text-porfido/90 text-lg leading-relaxed">
+      L'intero libro II funziona come <em>etiopatogenesi</em> della violenza romana. Le città distrutte storicamente — Perugia (41–40 a.C., devastata da Ottaviano nel <em>Bellum Perusinum</em>), Sagunto (219 a.C.), Numanzia (133 a.C.) — risuonano nello sfondo. La supplica di Ecuba, le morti dei figli davanti al padre, la distruzione dell'ordine domestico riproducono i topoi della <em>urbs capta</em> romana che Cicerone aveva descritto per Cartagine, Corinto e Siracusa, e che la propaganda anti-antoniana applicò a Brindisi e Perugia.
+    </p>
+
+    <div class="mt-14 grid md:grid-cols-12 gap-10">
+      <!-- Servio + dislocazione -->
+      <div class="md:col-span-7">
+        <div class="font-cap text-sm tracking-wider2 text-ossangue mb-3">— L'annotazione di Servio</div>
+        <h3 class="font-cap text-2xl md:text-3xl text-inchiostro leading-tight">Priamo / Pompeo: l'evidenza testuale</h3>
+        <p class="mt-5 text-porfido/85 leading-relaxed">
+          Servio <em>ad loc.</em> annota: «<em>Pompei tangit historiam, cum 'ingens' dicit, non 'magnus'… sine nomine: sine agnitione, aut sine dignitate</em>». Coglie il sostituto lessicale (Pompeo era <em>Magnus</em>; <em>ingens</em> eufemizza).
+        </p>
+        <p class="mt-4 text-porfido/85 leading-relaxed">
+          La <strong>dislocazione narrativa</strong> è decisiva: Priamo muore presso l'altare in II 553–554 e <em>poi</em> il suo corpo <em>iacet litore</em> in II 557, come se fosse a chilometri di distanza. La sovrapposizione si spiega solo con il corpo di Pompeo decapitato sul litorale di Pelusio (settembre 48 a.C.).
+        </p>
+        <p class="mt-4 text-porfido/85 leading-relaxed">
+          A. M. Bowie (<em>CQ</em> 40, 1990, 470–481) nota che persino i nomi degli assassini di Pompeo (Achillas, Pothino, il giovane Tolomeo) trovano corrispondenza nei nomi dei carnefici troiani: <strong>Pirro / Neottolemo → Neoptolemos → Ptolemæus</strong>.
+        </p>
+      </div>
+
+      <!-- HINDS / Lucano -->
+      <div class="md:col-span-5">
+        <div class="relief-card bg-inchiostro/5 border-inchiostro/10 p-7">
+          <div class="font-cap text-[11px] tracking-wider2 uppercase text-ossangue mb-3">— L'annotazione riflessiva</div>
+          <p class="font-serif italic text-porfido leading-snug text-lg">
+            «The mutilated trunk of Pompey in <em>De Bello Civili</em> 1 alludes to the mutilated trunk of Priam in <em>Aeneid</em> 2. However, what gives this correspondence its real edge is that the trunk of Priam in <em>Aeneid</em> 2 seems already itself to be an allusion to the trunk of Pompey.»
+          </p>
+          <div class="mt-4 font-mono text-[10px] tracking-widest text-piombo">— S. Hinds, <em>Allusion and Intertext</em>, Cambridge 1998, cap. 1</div>
+        </div>
+
+        <div class="relief-card bg-inchiostro/5 border-inchiostro/10 p-6 mt-5">
+          <div class="font-cap text-[11px] tracking-wider2 uppercase text-ossangue mb-3">— Lucano riconosce il modello</div>
+          <p class="font-serif italic text-porfido leading-snug">
+            «<em>Hunc ego, fluminea deformis truncus harena<br/>qui iacet, agnosco.</em>»
+          </p>
+          <div class="mt-2 font-mono text-[10px] tracking-widest text-piombo">Lucano, <em>Bellum Civile</em> 1, 685–686 · cfr. 8, 692–697</div>
+          <p class="mt-3 text-porfido/75 text-[14px] leading-relaxed">
+            Lucano <em>riconosce</em> nel tronco di Pompeo il tronco di Priamo, retroproiettando sulla scena virgiliana ciò che essa già conteneva.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sostenitori della lettura -->
+    <div class="mt-14">
+      <div class="font-cap text-[11px] tracking-wider2 uppercase text-ossangue mb-4">— Critica che accoglie la lettura allegorica</div>
+      <div class="grid md:grid-cols-3 gap-3">
+        <div class="border border-inchiostro/15 p-4 bg-pergamena/70">
+          <div class="font-cap text-[13px] text-inchiostro">N. Horsfall</div>
+          <div class="text-porfido/75 text-[13px] mt-1"><em>Aeneid 2: A Commentary</em>, Brill 2008.</div>
+        </div>
+        <div class="border border-inchiostro/15 p-4 bg-pergamena/70">
+          <div class="font-cap text-[13px] text-inchiostro">S. Casali</div>
+          <div class="text-porfido/75 text-[13px] mt-1"><em>Eneide 2</em>, Edizioni della Normale, Pisa 2017.</div>
+        </div>
+        <div class="border border-inchiostro/15 p-4 bg-pergamena/70">
+          <div class="font-cap text-[13px] text-inchiostro">R. G. Austin</div>
+          <div class="text-porfido/75 text-[13px] mt-1"><em>Aeneidos Liber Secundus</em>, Oxford 1964.</div>
+        </div>
+        <div class="border border-inchiostro/15 p-4 bg-pergamena/70">
+          <div class="font-cap text-[13px] text-inchiostro">E. Narducci</div>
+          <div class="text-porfido/75 text-[13px] mt-1">«Il tronco di Pompeo», <em>Maia</em> 25 (1973); <em>La provvidenza crudele</em>, 1979.</div>
+        </div>
+        <div class="border border-inchiostro/15 p-4 bg-pergamena/70">
+          <div class="font-cap text-[13px] text-inchiostro">A. M. McClellan</div>
+          <div class="text-porfido/75 text-[13px] mt-1"><em>Abused Bodies in Roman Epic</em>, Cambridge 2019.</div>
+        </div>
+        <div class="border border-inchiostro/15 p-4 bg-pergamena/70">
+          <div class="font-cap text-[13px] text-inchiostro">A. M. Bowie</div>
+          <div class="text-porfido/75 text-[13px] mt-1">«Æneas Narrator», <em>PVS</em> 26 (2008).</div>
+        </div>
+      </div>
+    </div>
+
+    <p class="mt-10 max-w-4xl text-porfido/90 leading-relaxed italic">
+      «<em>The first place where the</em> Aeneid <em>explicitly encourages an allegorical reading of itself specifically in terms of recent Roman history.</em>» — A. M. Bowie, <em>PVS</em> 26 (2008), p. 46
+    </p>
+  </div>
+</section>
+
+<!-- ──────────────────────────────────────────────────────── -->
+<!-- ─── LIBRO III — VIAGGIO ─── -->
+<!-- ──────────────────────────────────────────────────────── -->
+<section id="libro-iii" class="parallax min-h-[150vh]">
+  <div class="layer sky-voyage" data-speed="0.08"></div>
+
+  <!-- clouds -->
+  <div class="layer" data-speed="0.18"
+       style="background: radial-gradient(ellipse 30% 12% at 20% 25%, rgba(255,255,255,.6), transparent 60%),
+                          radial-gradient(ellipse 25% 10% at 70% 18%, rgba(255,255,255,.5), transparent 60%),
+                          radial-gradient(ellipse 20% 8% at 50% 35%, rgba(255,255,255,.4), transparent 60%);"></div>
+
+  <!-- far islands -->
+  <div class="layer" data-speed="0.32" style="top: 52%;">
+    <div class="absolute inset-x-0" style="bottom: 50%; height: 14%; background: rgba(40,60,80,.5);
+      clip-path: polygon(0 100%, 8% 60%, 14% 80%, 22% 50%, 32% 75%, 100% 100%);"></div>
+    <div class="absolute inset-x-0" style="bottom: 48%; height: 12%; background: rgba(40,60,80,.6); margin-left: 40%;
+      clip-path: polygon(0 100%, 10% 65%, 22% 85%, 35% 55%, 50% 80%, 70% 60%, 85% 75%, 100% 100%);"></div>
+  </div>
+
+  <!-- sea -->
+  <div class="layer sea-calm" data-speed="0.45" style="top: 55%;"></div>
+
+  <!-- ship far -->
+  <div class="layer flex items-center justify-start pl-[12%]" data-speed="0.58" style="top: 56%; bottom: 30%;">
+    <div class="ship" style="transform: scale(.6);">
+      <div class="hull"></div>
+      <div class="mast"></div>
+      <div class="sail"></div>
+    </div>
+  </div>
+
+  <!-- foreground sail/wave shadow -->
+  <div class="layer pointer-events-none" data-speed="0.78" style="top: 85%;">
+    <div class="absolute inset-0" style="background: linear-gradient(180deg, transparent, rgba(0,0,0,.55));"></div>
+  </div>
+
+  <div class="content max-w-7xl mx-auto px-6 md:px-12 pt-32 pb-40 relative">
+    <div class="grid md:grid-cols-12 gap-8 md:gap-12 items-start">
+      <div class="md:col-span-2">
+        <div class="roman-num text-[110px] md:text-[160px]">III.</div>
+      </div>
+      <div class="md:col-span-10 reveal">
+        <div class="chip mb-6"><span class="dot"></span>Liber Tertius</div>
+        <h2 class="font-cap font-medium text-4xl md:text-6xl lg:text-7xl text-travertino leading-[1.05] tracking-[0.02em]"
+            style="text-shadow: 0 4px 20px rgba(0,0,0,.5);">
+          Il Mediterraneo<br/>
+          <span class="italic font-normal text-oropallido">romanizzato.</span>
+        </h2>
+        <p class="mt-8 max-w-2xl text-travertino/90 text-lg md:text-xl leading-relaxed">
+          Tracia, Delo, Creta, Strofadi, Butroto, Sicilia: ogni tappa è atto fondativo prospettato, ogni luogo del Mediterraneo è già intriso di destino latino.
+        </p>
+      </div>
+    </div>
+
+    <!-- itinerary -->
+    <div class="mt-20 reveal">
+      <div class="hr-laurel mb-10">— Itinerarium Æneæ</div>
+      <div class="grid md:grid-cols-6 gap-3">
+        <div class="relief-card p-5">
+          <div class="font-cap text-[10px] tracking-wider2 text-oropallido">I</div>
+          <div class="font-cap text-lg text-travertino mt-1">Tracia</div>
+          <div class="text-travertino/70 text-[13px] mt-2 leading-snug">Tomba di Polidoro: l'<em>hospitium</em> violato.</div>
+        </div>
+        <div class="relief-card p-5">
+          <div class="font-cap text-[10px] tracking-wider2 text-oropallido">II</div>
+          <div class="font-cap text-lg text-travertino mt-1">Delo</div>
+          <div class="text-travertino/70 text-[13px] mt-2 leading-snug">Oracolo di Apollo, futuro Palatino.</div>
+        </div>
+        <div class="relief-card p-5">
+          <div class="font-cap text-[10px] tracking-wider2 text-oropallido">III</div>
+          <div class="font-cap text-lg text-travertino mt-1">Creta</div>
+          <div class="text-travertino/70 text-[13px] mt-2 leading-snug">Rifondazione abortita: l'<em>antiqua mater</em> fraintesa.</div>
+        </div>
+        <div class="relief-card p-5">
+          <div class="font-cap text-[10px] tracking-wider2 text-oropallido">IV</div>
+          <div class="font-cap text-lg text-travertino mt-1">Strofadi</div>
+          <div class="text-travertino/70 text-[13px] mt-2 leading-snug">Celeno e la profezia delle <em>mensæ</em>.</div>
+        </div>
+        <div class="relief-card p-5">
+          <div class="font-cap text-[10px] tracking-wider2 text-oropallido">V</div>
+          <div class="font-cap text-lg text-travertino mt-1">Butroto</div>
+          <div class="text-travertino/70 text-[13px] mt-2 leading-snug">La «piccola Troia» — modello anti-romano.</div>
+        </div>
+        <div class="relief-card p-5">
+          <div class="font-cap text-[10px] tracking-wider2 text-oropallido">VI</div>
+          <div class="font-cap text-lg text-travertino mt-1">Sicilia</div>
+          <div class="text-travertino/70 text-[13px] mt-2 leading-snug">Morte di Anchise: addio definitivo a Troia.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-16 max-w-3xl reveal">
+      <div class="border-l-2 border-oropallido pl-6 py-2">
+        <p class="font-serif italic text-2xl md:text-3xl text-travertino/95 leading-snug">
+          «<em>Hic ver assiduum atque alienis mensibus æstas:<br/>bis gravidæ pecudes, bis pomis utilis arbos.</em>»
+        </p>
+        <div class="mt-3 font-mono text-[10px] tracking-widest text-oropallido/60">Aen. III, 522–523 · Laudes Italiæ</div>
+        <p class="mt-5 text-travertino/80 leading-relaxed">
+          L'Italia è profetizzata come terra ideale <em>prima</em> ancora di essere vista. Non scoperta — destino.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────────────────────────────────────────── -->
+<!-- ─── APOLLONIO RODIO + CONVERSIO ─── -->
+<!-- ──────────────────────────────────────────────────────── -->
+<section id="apollonio" class="paper text-inchiostro py-28 md:py-36 relative overflow-hidden">
+  <div class="max-w-6xl mx-auto px-6 md:px-10 reveal">
+    <div class="flex items-center gap-4 mb-8">
+      <span class="text-ossangue font-cap text-[11px] tracking-wider2 uppercase">— Approfondimento sul libro III</span>
+      <span class="flex-1 h-px bg-inchiostro/20"></span>
+      <span class="font-mono text-[10px] tracking-widest text-piombo">Aen. III, 588–691</span>
+    </div>
+
+    <h2 class="font-cap font-medium text-4xl md:text-5xl lg:text-6xl leading-[1.1] tracking-[0.02em] text-inchiostro max-w-4xl">
+      L'<em class="font-normal">Argonautica</em> romanizzata<br/>
+      &amp; la <span class="text-ossangue italic font-normal">correctio del Ciclope.</span>
+    </h2>
+
+    <p class="mt-10 max-w-3xl text-porfido/90 text-lg leading-relaxed">
+      L'episodio di Achemenide e di Polifemo (III 588–691) riscrive <em>Odissea</em> IX in chiave romana: il greco Achemenide, abbandonato dai compagni di Ulisse, racconta che il Ciclope si prende cura delle pecore e siede su un altare — un mostro quasi umanizzato. La <em>correctio</em> mostra che persino i mostri omerici possiedono un ordine: il mondo mediterraneo non è caos primordiale che Roma deve domare, ma un <strong>ordine sbagliato</strong> che Roma deve <em>correggere</em>.
+    </p>
+
+    <div class="mt-14 grid md:grid-cols-12 gap-10">
+      <div class="md:col-span-7">
+        <div class="font-cap text-sm tracking-wider2 text-ossangue mb-3">— Nelis e la doppia imitazione</div>
+        <p class="text-porfido/85 leading-relaxed">
+          D. Nelis (<em>Vergil's Aeneid and the Argonautica of Apollonius Rhodius</em>, Leeds 2001) ha dimostrato che il libro III è una <strong>sistematica romanizzazione</strong> dell'<em>Argonautica</em>. L'allusione apolloniana è duplice: imita l'<em>andata</em> (libri 1–2 dell'<em>Argonautica</em>) e il <em>ritorno</em> (libro 4 dell'<em>Argonautica</em>) — funzionale alla doppia natura di Enea, <em>nostos</em> e <em>ktisis</em>.
+        </p>
+        <p class="mt-4 text-porfido/85 leading-relaxed">
+          L'eziologia ellenistica (Apollonio, Callimaco, <em>Aitia</em>) viene piegata a servizio del <em>fatum</em> romano. Nicholas Horsfall (<em>Aeneid 3</em>, Brill 2006) e Andrew Feldherr confermano questa lettura; sul meccanismo dell'imitazione cfr. R. Hexter, «Imitating Troy: A Reading of Aeneid 3», in C. Perkell (ed.), <em>Reading Vergil's Aeneid</em>, 1999.
+        </p>
+
+        <div class="mt-8 border-l-2 border-ossangue pl-5 py-1">
+          <div class="font-cap text-[11px] tracking-wider2 uppercase text-ossangue mb-2">— La <em>conversio</em> di Enea</div>
+          <p class="text-porfido/85 leading-relaxed">
+            Come notano R. B. Lloyd (<em>AJP</em> 78, 1957) e M. Di Cesare (<em>The Altar and the City</em>, NY 1974, 61–76), il libro III è la <em>trasformazione</em> di Enea: da Troiano in <strong>proto-Romano</strong>. La morte di Anchise a Drepano chiude il legame con Troia. Quando Enea ne esce, è già un altro uomo.
+          </p>
+        </div>
+      </div>
+
+      <!-- Sineddoche profetica focus -->
+      <div class="md:col-span-5">
+        <div class="relief-card bg-inchiostro/5 border-inchiostro/10 p-7">
+          <div class="font-cap text-[11px] tracking-wider2 uppercase text-ossangue mb-3">— La sineddoche profetica</div>
+          <h3 class="font-cap text-xl text-inchiostro mb-3 leading-tight">Profezie «brevi» di Eleno</h3>
+          <p class="font-serif italic text-porfido leading-snug">
+            «<em>Bellum ingens geret Italia.</em>»
+          </p>
+          <div class="mt-2 font-mono text-[10px] tracking-widest text-piombo">Aen. III, 390–394</div>
+          <p class="mt-4 text-porfido/85 text-[14px] leading-relaxed">
+            Tre parole comprimono l'intero secondo esastico del poema (libri VII–XII). La funzione storicizzante è di <strong>normalizzazione</strong>: la guerra nel Lazio non è conflitto fratricida, ma evento previsto e voluto dal fato.
+          </p>
+        </div>
+
+        <div class="relief-card bg-inchiostro/5 border-inchiostro/10 p-7 mt-5">
+          <div class="font-cap text-[11px] tracking-wider2 uppercase text-ossangue mb-3">— Le tre funzioni</div>
+          <ol class="space-y-3 text-porfido/85 text-[14px] leading-relaxed">
+            <li><strong class="text-inchiostro">①</strong> Rispondere teologicamente a una minaccia (<em>imperium sine fine dedi</em>, I 279).</li>
+            <li><strong class="text-inchiostro">②</strong> Normalizzare la guerra futura (Eleno, III 390–394).</li>
+            <li><strong class="text-inchiostro">③</strong> Trasformare la storia in imperativo etico (Mercurio, IV 229–231).</li>
+          </ol>
+          <div class="mt-4 pt-4 border-t border-inchiostro/15 text-porfido/70 text-[13px] italic">
+            J. O'Hara, <em>Death and the Optimistic Prophecy in Vergil's Aeneid</em>, Princeton 1990, cap. 3.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Achemenide pull-quote -->
+    <div class="mt-16 max-w-4xl mx-auto text-center">
+      <div class="hr-laurel mb-6" style="color: rgba(122,26,26,.6)">— La correctio di Omero</div>
+      <p class="font-serif italic text-2xl md:text-3xl text-porfido leading-snug">
+        «In Omero il Polifemo è mostro selvaggio.<br/>In Virgilio si prende cura delle pecore.»
+      </p>
+      <div class="mt-5 font-cap text-[11px] tracking-wider2 uppercase text-piombo">
+        — G. B. Conte, <em>Virgilio. L'epica del sentimento</em>, Einaudi 2002
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────────────────────────────────────────── -->
+<!-- ─── LIBRO IV — DIDONE ─── -->
+<!-- ──────────────────────────────────────────────────────── -->
+<section id="libro-iv" class="parallax min-h-[160vh]">
+  <div class="layer sky-carthage" data-speed="0.07"></div>
+
+  <!-- distant haze -->
+  <div class="layer smoke" data-speed="0.2" style="opacity:.7;"></div>
+
+  <!-- carthage walls silhouette -->
+  <div class="layer" data-speed="0.36" style="top: 60%;">
+    <div class="absolute inset-x-0 bottom-0" style="height: 35%;
+      background: #0a0604;
+      clip-path: polygon(
+        0 100%, 0 60%,
+        8% 60%, 8% 30%, 14% 30%, 14% 60%,
+        22% 60%, 22% 45%, 28% 45%, 28% 60%,
+        38% 60%, 38% 20%, 44% 20%, 44% 60%,
+        56% 60%, 56% 40%, 62% 40%, 62% 60%,
+        72% 60%, 72% 25%, 78% 25%, 78% 60%,
+        88% 60%, 88% 50%, 94% 50%, 94% 60%,
+        100% 60%, 100% 100%);"></div>
+  </div>
+
+  <!-- sand dune foreground -->
+  <div class="layer sand" data-speed="0.55" style="top: 80%;"></div>
+
+  <!-- pyre -->
+  <div class="layer flex items-end justify-center pb-[18%]" data-speed="0.7">
+    <div class="pyre">
+      <div class="flame"></div>
+      <div class="base"></div>
+    </div>
+  </div>
+
+  <!-- glow over pyre -->
+  <div class="layer pointer-events-none" data-speed="0.8"
+       style="background: radial-gradient(40% 30% at 50% 90%, rgba(255,120,40,.55), transparent 60%);"></div>
+
+  <div class="content max-w-7xl mx-auto px-6 md:px-12 pt-32 pb-40 relative">
+    <div class="grid md:grid-cols-12 gap-8 md:gap-12 items-start">
+      <div class="md:col-span-10 reveal order-2 md:order-1">
+        <div class="chip mb-6"><span class="dot"></span>Liber Quartus</div>
+        <h2 class="font-cap font-medium text-4xl md:text-6xl lg:text-7xl text-travertino leading-[1.05] tracking-[0.02em]"
+            style="text-shadow: 0 4px 24px rgba(0,0,0,.7);">
+          Didone &amp; la<br/>
+          <span class="italic font-normal text-oropallido">Maledizione di Cartagine.</span>
+        </h2>
+        <p class="mt-8 max-w-2xl text-travertino/90 text-lg md:text-xl leading-relaxed">
+          La regina tiria — esiliata, costruttrice di Cartagine — è la prima grande figura tragica dell'Eneide. Per intertesti è Arianna abbandonata e Medea ferita. Ma nel mondo augusteo non c'è Bacco a salvarla: la passione privata deve essere sacrificata al <em>fatum</em>.
+        </p>
+      </div>
+      <div class="md:col-span-2 order-1 md:order-2 md:text-right">
+        <div class="roman-num text-[110px] md:text-[160px]">IV.</div>
+      </div>
+    </div>
+
+    <!-- maledictio centerpiece -->
+    <div class="mt-24 reveal">
+      <div class="relief-card max-w-4xl mx-auto p-10 md:p-14 text-center border-ossangue/40">
+        <div class="hr-laurel mb-6 text-ossangue" style="color: #c9a45c">— Maledictio Didonis —</div>
+        <p class="font-serif italic text-2xl md:text-4xl text-travertino leading-[1.3]">
+          «<em>Exoriare aliquis nostris ex ossibus ultor,<br/>
+          qui face Dardanios ferroque sequare colonos.</em>»
+        </p>
+        <div class="mt-6 font-mono text-[10px] tracking-widest text-oropallido/70">Aen. IV, 625–626</div>
+        <div class="mt-8 h-px bg-oropallido/25"></div>
+        <p class="mt-7 max-w-2xl mx-auto text-travertino/80 leading-relaxed">
+          L'<em>ultor</em> è Annibale. La pira di Didone prefigura la distruzione di Cartagine del 146 a.C. — e, per il lettore augusteo del 19 a.C., risuona inevitabilmente con la sconfitta di Cleopatra ad Azio.
+        </p>
+      </div>
+    </div>
+
+    <!-- two voices: Pietas vs Furor -->
+    <div class="mt-24 grid md:grid-cols-2 gap-1 reveal max-w-5xl mx-auto">
+      <div class="relief-card p-8 text-center">
+        <div class="font-cap text-3xl tracking-trajan text-oropallido mb-3">PIETAS</div>
+        <div class="h-px bg-oropallido/30 w-12 mx-auto mb-4"></div>
+        <p class="text-travertino/85 leading-relaxed font-serif italic">
+          Sacrificio del legame privato al bene collettivo. Enea parte. La storia avanza.
+        </p>
+      </div>
+      <div class="relief-card p-8 text-center">
+        <div class="font-cap text-3xl tracking-trajan text-ossangue mb-3" style="color: #d34a4a">FUROR</div>
+        <div class="h-px bg-ossangue/40 w-12 mx-auto mb-4"></div>
+        <p class="text-travertino/85 leading-relaxed font-serif italic">
+          La forza che si oppone al fato. Didone muore — ma la sua maledizione genera Annibale.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────────────────────────────────────────── -->
+<!-- ─── DIDONE / ARIANNA ─── -->
+<!-- ──────────────────────────────────────────────────────── -->
+<section id="didone-arianna" class="paper text-inchiostro py-28 md:py-36 relative overflow-hidden">
+  <div class="max-w-6xl mx-auto px-6 md:px-10 reveal">
+    <div class="flex items-center gap-4 mb-8">
+      <span class="text-ossangue font-cap text-[11px] tracking-wider2 uppercase">— Intertesti di Didone</span>
+      <span class="flex-1 h-px bg-inchiostro/20"></span>
+      <span class="font-mono text-[10px] tracking-widest text-piombo">Catullo 64 · corretto</span>
+    </div>
+
+    <h2 class="font-cap font-medium text-4xl md:text-5xl lg:text-6xl leading-[1.1] tracking-[0.02em] text-inchiostro max-w-4xl">
+      Didone come <em class="font-normal text-ossangue italic">Arianna virgiliana.</em>
+    </h2>
+
+    <p class="mt-10 max-w-3xl text-porfido/90 text-lg leading-relaxed">
+      Sul piano intertestuale, prima ancora che storico, Didone è una <em>Arianna virgiliana</em> (Conte 1974). Il modello è il <em>carme</em> 64 di Catullo (nozze di Peleo e Teti, con l'<em>ekphrasis</em> della coperta che raffigura Arianna abbandonata da Teseo a Nasso). Come Arianna, Didone è abbandonata dall'amante e impreca contro di lui.
+    </p>
+
+    <div class="mt-12 grid md:grid-cols-2 gap-8">
+      <div class="relief-card bg-inchiostro/5 border-inchiostro/10 p-7">
+        <div class="font-cap text-[11px] tracking-wider2 uppercase text-ossangue mb-3">— Mondo di Catullo · repubblicano</div>
+        <p class="text-porfido/85 leading-relaxed">
+          C'è ancora spazio per un <em>deus ex machina</em>: Bacco giunge a salvare Arianna. La passione può essere riscattata da un intervento divino, e l'amore privato non è ancora incompatibile con l'ordine collettivo.
+        </p>
+      </div>
+      <div class="relief-card bg-inchiostro/5 border-inchiostro/10 p-7">
+        <div class="font-cap text-[11px] tracking-wider2 uppercase text-ossangue mb-3">— Mondo di Virgilio · augusteo</div>
+        <p class="text-porfido/85 leading-relaxed">
+          Dopo le guerre civili, <strong>non c'è salvezza</strong>. La passione amorosa deve essere sacrificata al <em>fatum</em>: Didone muore. Nessun Bacco scende dal cielo. La storia ha vinto sull'amore.
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-14 border-l-2 border-ossangue pl-6 py-2 max-w-4xl">
+      <div class="font-cap text-[11px] tracking-wider2 uppercase text-ossangue mb-2">— L'implicazione ideologica</div>
+      <p class="text-porfido/90 leading-relaxed">
+        Con la <strong><em>Lex Iulia de maritandis ordinibus</em></strong> (18 a.C.) Augusto presentava l'amore come funzione riproduttiva e politica, regolata dallo Stato. La passione di Didone — come quella di Cleopatra — è pericolosa proprio perché <em>privata e disordinata</em>, sottratta al controllo civico.
+      </p>
+      <div class="mt-4 font-mono text-[10px] tracking-widest text-piombo">
+        L. Morgan, <em>The Aesthetics of the Aeneid</em>, Cambridge 2010 · M. B. Skinner, «Ariadne's Lament»
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────────────────────────────────────────── -->
+<!-- ─── DIBATTITO DIDONE / CLEOPATRA ─── -->
+<!-- ──────────────────────────────────────────────────────── -->
+<section id="dibattito-cleopatra" class="parallax min-h-[110vh]">
+  <div class="layer" data-speed="0.06"
+    style="background: linear-gradient(180deg, #1a0c08 0%, #2a120a 35%, #4a1a14 70%, #1a0c08 100%);"></div>
+  <div class="layer pointer-events-none" data-speed="0.25"
+    style="background: radial-gradient(60% 40% at 30% 50%, rgba(122,26,26,.18), transparent 60%),
+                       radial-gradient(50% 35% at 75% 60%, rgba(201,164,92,.12), transparent 60%);"></div>
+
+  <div class="content max-w-6xl mx-auto px-6 md:px-12 py-32">
+    <div class="hr-laurel mb-8">— Il nodo interpretativo più controverso</div>
+    <h2 class="font-cap font-medium text-4xl md:text-5xl lg:text-6xl text-travertino leading-[1.05] tracking-[0.02em] max-w-4xl">
+      Didone è <em class="italic font-normal text-oropallido">Cleopatra?</em>
+    </h2>
+
+    <p class="mt-10 max-w-3xl text-travertino/85 text-lg leading-relaxed">
+      Per il lettore augusteo del 19 a.C., Cleopatra era caduta da soli dodici anni. È inevitabile che la regina cartaginese — straniera, suicida, antagonista di Roma — ne porti l'eco. Ma <em>quanto</em>? La critica si divide.
+    </p>
+
+    <div class="mt-14 grid md:grid-cols-2 gap-1 bg-oropallido/15">
+      <!-- DIFENSORI -->
+      <div class="bg-notte p-7">
+        <div class="font-cap text-[11px] tracking-wider2 uppercase text-oropallido mb-3">— Difensori dell'identificazione</div>
+        <h3 class="font-cap text-xl text-travertino mb-5 leading-tight">Sì: Didone evoca Cleopatra</h3>
+        <ul class="space-y-3 text-travertino/85 text-[14px] leading-snug">
+          <li><strong>A. S. Pease</strong>, <em>Aeneidos Liber Quartus</em>, Cambridge MA 1935 — <em>locus classicus</em>.</li>
+          <li><strong>R. Heinze</strong>, 1903.</li>
+          <li><strong>V. Pöschl</strong>, 1950.</li>
+          <li><strong>J. M. Benario</strong>, «Dido and Cleopatra», <em>Vergilius</em> 16 (1970).</li>
+          <li><strong>A. Wlosok</strong>, «Vergils Didotragödie», 1976.</li>
+          <li><strong>F. Cairns</strong>, <em>Virgil's Augustan Epic</em>, Cambridge 1989, 97–98 e 123–26.</li>
+          <li><strong>M. Wyke</strong>, «Augustan Cleopatras», 1992.</li>
+          <li><strong>K. Galinsky</strong>, «Horace's Cleopatra and Vergil's Dido», 2003: <em>non la Cleopatra storica ma la Cleopatra di Orazio</em> (Odi I 37) è il modello mediato.</li>
+          <li><strong>Y. Syed</strong>, <em>Vergil's Aeneid and the Roman Self</em>, Ann Arbor 2005, 177–93.</li>
+        </ul>
+        <div class="mt-5 pt-5 border-t border-oropallido/15 text-travertino/70 text-[13px] italic leading-snug">
+          Tratti: regina straniera, antagonista politica di Roma, suicida per amore di un Romano sviato dalla missione, devota a riti orientali.
+        </div>
+      </div>
+
+      <!-- SCETTICI -->
+      <div class="bg-notte p-7">
+        <div class="font-cap text-[11px] tracking-wider2 uppercase text-oropallido mb-3">— Scettici e sottilizzatori</div>
+        <h3 class="font-cap text-xl text-travertino mb-5 leading-tight">No: la somiglianza è laterale</h3>
+        <ul class="space-y-3 text-travertino/85 text-[14px] leading-snug">
+          <li><strong>A. La Penna</strong>: Didone «<em>somiglia ben poco a Cleopatra</em>». Riduce la somiglianza ad alcune eco indirette.</li>
+          <li><strong>J. Perret</strong>, <em>Virgile</em>, Paris 1965, 107–8: Didone come prolessi delle guerre puniche, non di Azio.</li>
+          <li><strong>R. O. A. M. Lyne</strong>, <em>Further Voices</em>, 1987, 194–97: privilegia il modello tragico (Medea di Apollonio, Medea di Euripide).</li>
+          <li><strong>S. Casali</strong>, 2017 e 2023: la dimensione Cleopatra è «al più parziale, uno fra molteplici modelli».</li>
+        </ul>
+        <div class="mt-5 pt-5 border-t border-oropallido/15 text-travertino/70 text-[13px] italic leading-snug">
+          Didone è una figura <em>polifonica</em>: Arianna, Medea, regina punica, eco lontana di Cleopatra. Nessuna chiave allegorica è esclusiva.
+        </div>
+      </div>
+    </div>
+
+    <!-- POSIZIONE EQUILIBRATA -->
+    <div class="mt-12 max-w-4xl mx-auto relief-card p-8 border-oropallido/40">
+      <div class="font-cap text-[11px] tracking-wider2 uppercase text-oropallido mb-3">— La posizione equilibrata</div>
+      <p class="text-travertino/90 leading-relaxed">
+        Quella oggi accolta — anche da Conte e Perutelli — è una <strong>sovrapposizione semantica</strong>. Didone è anzitutto la <em>Tyria regina</em>, prefigurazione della Cartagine cui Roma dovrà combattere. Secondariamente, per il lettore augusteo del 19 a.C., l'eco di Cleopatra è inevitabile — ma resta una risonanza laterale, non una chiave allegorica esclusiva. A questi due strati va aggiunto il modello tragico-letterario (Medea, Arianna), che ne fa una figura polifonica irriducibile a una sola chiave.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────────────────────────────────────────── -->
+<!-- ─── PIETAS vs FUROR — la dinamica tragica ─── -->
+<!-- ──────────────────────────────────────────────────────── -->
+<section id="pietas-furor" class="paper text-inchiostro py-28 md:py-36 relative overflow-hidden">
+  <div class="max-w-6xl mx-auto px-6 md:px-10 reveal">
+    <div class="flex items-center gap-4 mb-8">
+      <span class="text-ossangue font-cap text-[11px] tracking-wider2 uppercase">— Le categorie etiche della storia</span>
+      <span class="flex-1 h-px bg-inchiostro/20"></span>
+      <span class="font-mono text-[10px] tracking-widest text-piombo">il motore tragico</span>
+    </div>
+
+    <h2 class="font-cap font-medium text-4xl md:text-5xl lg:text-6xl leading-[1.1] tracking-[0.02em] text-inchiostro max-w-4xl">
+      <em class="text-ossangue italic font-normal">Pietas</em> &amp; <em class="text-ossangue italic font-normal">Furor:</em><br/>
+      le due forze che muovono Roma.
+    </h2>
+
+    <p class="mt-10 max-w-3xl text-porfido/90 text-lg leading-relaxed">
+      Per comprendere a fondo la «doppia voce» occorre definire le due categorie etiche che, per Virgilio, sono il motore della storia. Non sono virtù psicologiche: sono <em>forze cosmiche</em> che la storia romana incarna e sublima.
+    </p>
+
+    <div class="mt-14 grid md:grid-cols-2 gap-8">
+      <div>
+        <div class="font-cap text-3xl tracking-trajan text-ossangue mb-3">PIETAS</div>
+        <div class="h-px bg-ossangue/40 w-16 mb-5"></div>
+        <p class="text-porfido/90 leading-relaxed">
+          La <em>pietas</em> di Enea <strong>non è «pietà»</strong> nel senso cristiano del termine. È la virtù di chi <em>sacrifica i legami privati al bene collettivo</em>:
+        </p>
+        <ul class="mt-4 space-y-2 text-porfido/85 leading-relaxed">
+          <li>— Abbandonare Didone <em>benché l'ami</em> (IV);</li>
+          <li>— Uccidere Turno <em>pur provandone esitazione e pena</em> (XII);</li>
+          <li>— Portare il padre sulle spalle e i Penati nelle mani fuori da Troia in fiamme (II).</li>
+        </ul>
+        <p class="mt-5 text-porfido/85 leading-relaxed">
+          Sul piano della storicizzazione, <strong>Augusto incarna la <em>pietas</em></strong>: ha sconfitto il <em>furor</em> delle guerre civili con la propria virtù di cittadino.
+        </p>
+      </div>
+
+      <div>
+        <div class="font-cap text-3xl tracking-trajan text-ossangue mb-3">FUROR</div>
+        <div class="h-px bg-ossangue/40 w-16 mb-5"></div>
+        <p class="text-porfido/90 leading-relaxed">
+          Il <em>furor</em> è la <strong>forza che si oppone al <em>fatum</em></strong> per orgoglio, amore o vendetta. Lo incarnano:
+        </p>
+        <ul class="mt-4 space-y-2 text-porfido/85 leading-relaxed">
+          <li>— Giunone, che scatena la tempesta;</li>
+          <li>— Didone, che ama oltre il dovere;</li>
+          <li>— Turno, che combatte fino alla morte;</li>
+          <li>— il <em>Furor impius</em> incatenato dietro le porte di Giano (I 294).</li>
+        </ul>
+        <p class="mt-5 text-porfido/85 leading-relaxed">
+          La chiusura delle porte del tempio di Giano dopo Azio è l'atto rituale che <em>incatena</em> il <em>Furor impius</em> «<em>post tergum nodis</em>».
+        </p>
+      </div>
+    </div>
+
+    <!-- Il punto cruciale -->
+    <div class="mt-16 relief-card bg-ossangue/5 border-ossangue/30 p-8 md:p-10 max-w-5xl mx-auto">
+      <div class="font-cap text-[11px] tracking-wider2 uppercase text-ossangue mb-4">— Il punto cruciale</div>
+      <p class="font-serif text-xl md:text-2xl text-inchiostro leading-relaxed">
+        Il <em>furor</em> non può essere eliminato del tutto. La maledizione di Didone (IV 625) genera Annibale e le guerre puniche. Il <em>furor</em> di Turno, pur sconfitto, è stato <em>necessario</em> alla forgia di Roma. Il suicidio di Didone, la morte di Turno, il suicidio di Amata sono il prezzo della vittoria della <em>pietas</em>.
+      </p>
+      <p class="mt-6 font-serif italic text-lg text-porfido leading-relaxed">
+        La conclusione di Narducci e La Penna è che <strong>non esiste, in Virgilio, trionfo senza vittime innocenti</strong>. La <em>pietas</em> vince, ma la storia resta moralmente ingiustificabile.
+      </p>
+      <div class="mt-6 font-mono text-[10px] tracking-widest text-piombo">
+        E. Narducci, <em>La provvidenza crudele</em>, Pisa 1979 · A. La Penna, <em>L'impossibile giustificazione della storia</em>, Laterza 2005, pp. 73–98.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────────────────────────────────────────── -->
+<!-- ─── PROGRAMMA CULTURALE AUGUSTEO ─── -->
+<!-- ──────────────────────────────────────────────────────── -->
+<section id="programma" class="parallax min-h-[120vh]">
+  <div class="layer" data-speed="0.05"
+    style="background: linear-gradient(180deg, #1a120a 0%, #2a1c10 35%, #3a2a18 70%, #1a120a 100%);"></div>
+
+  <!-- decorative columns far -->
+  <div class="layer flex items-end justify-center" data-speed="0.22" style="opacity:.4;">
+    <div class="col-row pb-0" style="height: 50vh">
+      <div class="col" style="height:50vh; width:30px"></div>
+      <div class="col" style="height:50vh; width:30px"></div>
+      <div class="col" style="height:50vh; width:30px"></div>
+      <div class="col" style="height:50vh; width:30px"></div>
+      <div class="col" style="height:50vh; width:30px"></div>
+      <div class="col" style="height:50vh; width:30px"></div>
+      <div class="col" style="height:50vh; width:30px"></div>
+      <div class="col" style="height:50vh; width:30px"></div>
+    </div>
+  </div>
+
+  <div class="layer pointer-events-none" data-speed="0.4"
+    style="background: radial-gradient(60% 40% at 50% 100%, rgba(245,180,90,.18), transparent 60%);"></div>
+
+  <div class="content max-w-6xl mx-auto px-6 md:px-12 py-32 relative">
+    <div class="hr-laurel mb-8">— Il programma culturale di Augusto</div>
+    <h2 class="font-cap font-medium text-4xl md:text-5xl lg:text-6xl text-travertino leading-[1.05] tracking-[0.02em] max-w-4xl"
+        style="text-shadow: 0 4px 24px rgba(0,0,0,.5);">
+      Marmo, monete, leggi:<br/>
+      <span class="italic font-normal text-oropallido">la storicizzazione</span> oltre la poesia.
+    </h2>
+
+    <p class="mt-10 max-w-3xl text-travertino/90 text-lg leading-relaxed">
+      La storicizzazione virgiliana è isomorfa rispetto al lavoro plastico-architettonico di Augusto. Il poema condivide lo stesso lessico mitico-storico dei monumenti, delle leggi e della monetazione del principato (cfr. Galinsky 1996, Zanker 1987, Hardie 1986).
+    </p>
+
+    <!-- 4 grid -->
+    <div class="mt-14 grid md:grid-cols-2 gap-1 bg-oropallido/15">
+      <div class="bg-notte/85 p-7">
+        <div class="font-cap text-[10px] tracking-wider2 uppercase text-oropallido mb-3">— Architettura</div>
+        <h3 class="font-cap text-xl text-travertino leading-tight">Forum Augustum</h3>
+        <div class="mt-2 font-mono text-[10px] tracking-widest text-oropallido/60">inaugurato 1° agosto 2 a.C.</div>
+        <p class="mt-4 text-travertino/85 text-[15px] leading-relaxed">
+          Quarant'anni dopo il voto di Filippi (42 a.C.). <strong>108 statue di <em>summi viri</em></strong> da Enea a Cesare lungo il lato giulio-claudio dei portici, e i <em>triumphatores</em> repubblicani sull'altro lato. La galleria genealogica del poema, tradotta in pietra (Suetonio, <em>Aug.</em> 31.1).
+        </p>
+      </div>
+
+      <div class="bg-notte/85 p-7">
+        <div class="font-cap text-[10px] tracking-wider2 uppercase text-oropallido mb-3">— Scultura</div>
+        <h3 class="font-cap text-xl text-travertino leading-tight">Ara Pacis Augustæ</h3>
+        <div class="mt-2 font-mono text-[10px] tracking-widest text-oropallido/60">commissionata 4 luglio 13 a.C. · dedicata 30 gennaio 9 a.C.</div>
+        <p class="mt-4 text-travertino/85 text-[15px] leading-relaxed">
+          <em>Res Gestae</em> 12.2. Il pannello di Enea sacrificante saldano il fondatore mitico alla pace augustea. La <em>pax</em> ottiene un volto rituale e iconografico.
+        </p>
+      </div>
+
+      <div class="bg-notte/85 p-7">
+        <div class="font-cap text-[10px] tracking-wider2 uppercase text-oropallido mb-3">— Monetazione</div>
+        <h3 class="font-cap text-xl text-travertino leading-tight">Venere Genitrice &amp; <em>sidus Iulium</em></h3>
+        <div class="mt-2 font-mono text-[10px] tracking-widest text-oropallido/60">monete della <em>gens Iulia</em></div>
+        <p class="mt-4 text-travertino/85 text-[15px] leading-relaxed">
+          Venere come capostipite della <em>gens Iulia</em>; la cometa di Cesare (<em>sidus Iulium</em>) come prova astrale della divinizzazione. La storia romana circola, letteralmente, di mano in mano.
+        </p>
+      </div>
+
+      <div class="bg-notte/85 p-7">
+        <div class="font-cap text-[10px] tracking-wider2 uppercase text-oropallido mb-3">— Legislazione morale</div>
+        <h3 class="font-cap text-xl text-travertino leading-tight"><em>Lex Iulia de maritandis ordinibus</em></h3>
+        <div class="mt-2 font-mono text-[10px] tracking-widest text-oropallido/60">18 a.C.</div>
+        <p class="mt-4 text-travertino/85 text-[15px] leading-relaxed">
+          L'amore come funzione riproduttiva e politica, regolata dallo Stato. È lo sfondo ideologico al sacrificio della passione di Didone: la <em>passio</em> privata e disordinata è pericolosa per definizione.
+        </p>
+      </div>
+    </div>
+
+    <!-- Templi -->
+    <div class="mt-12 relief-card border-oropallido/30 p-8">
+      <div class="grid md:grid-cols-12 gap-8 items-center">
+        <div class="md:col-span-7">
+          <div class="font-cap text-[11px] tracking-wider2 uppercase text-oropallido mb-3">— Restauro degli ottantadue templi</div>
+          <p class="text-travertino/90 leading-relaxed">
+            Nel solo 28 a.C., sesto consolato di Augusto (<em>Res Gestae</em> 20.4), vengono restaurati <strong>ottantadue templi</strong>, incluso il Tempio di <strong>Apollo Palatino</strong> dedicato il 9 ottobre. La pietas religiosa del <em>princeps</em> ricalca quella di Enea che trasporta i Penati.
+          </p>
+        </div>
+        <div class="md:col-span-5 text-center md:text-right">
+          <div class="font-cap text-7xl text-oropallido leading-none">LXXXII</div>
+          <div class="mt-2 font-cap text-[11px] tracking-wider2 uppercase text-travertino/60">templi · 28 a.C.</div>
+        </div>
+      </div>
+    </div>
+
+    <p class="mt-10 max-w-4xl text-travertino/85 leading-relaxed italic">
+      «La nozione stessa di propaganda augustea è oggi contestata: Galinsky (1996) e altri preferiscono parlare di <em>cultura augustea</em> o di <em>auctoritas</em> diffusa, evitando il modello unidirezionale propagandistico.»
+    </p>
+  </div>
+</section>
+
+<!-- ──────────────────────────────────────────────────────── -->
+<!-- ─── RICEZIONE ANTICA — SERVIO + MACROBIO ─── -->
+<!-- ──────────────────────────────────────────────────────── -->
+<section id="ricezione" class="paper text-inchiostro py-28 md:py-36 relative overflow-hidden">
+  <div class="max-w-6xl mx-auto px-6 md:px-10 reveal">
+    <div class="flex items-center gap-4 mb-8">
+      <span class="text-ossangue font-cap text-[11px] tracking-wider2 uppercase">— Ricezione antica</span>
+      <span class="flex-1 h-px bg-inchiostro/20"></span>
+      <span class="font-mono text-[10px] tracking-widest text-piombo">IV–V secolo d.C.</span>
+    </div>
+
+    <h2 class="font-cap font-medium text-4xl md:text-5xl lg:text-6xl leading-[1.1] tracking-[0.02em] text-inchiostro max-w-4xl">
+      I primi lettori<br/>che <em class="text-ossangue italic font-normal">storicizzarono</em> Virgilio.
+    </h2>
+
+    <div class="mt-14 grid md:grid-cols-2 gap-10">
+      <div>
+        <div class="font-cap text-2xl text-inchiostro mb-2">Servio</div>
+        <div class="font-mono text-[10px] tracking-widest text-piombo mb-4">IV–V sec. d.C.</div>
+        <p class="text-porfido/85 leading-relaxed">
+          Servio inaugura la lettura «storicizzante» dell'Eneide. Il suo dictum è la matrice di ogni interpretazione successiva:
+        </p>
+        <p class="mt-4 font-serif italic text-lg text-porfido leading-snug pl-5 border-l-2 border-oropallido">
+          «<em>Intentio Vergili haec est, Homerum imitari et Augustum laudare a parentibus.</em>»
+          <span class="block mt-2 font-mono text-[10px] not-italic tracking-widest text-piombo">— ad Aen. 1.1</span>
+        </p>
+        <p class="mt-5 text-porfido/85 leading-relaxed">
+          Ad <em>Aen.</em> 2.557 segnala la storicizzazione <strong>Priamo-Pompeo</strong>; ad <em>Aen.</em> 4.1 e 4.682 commenta la dimensione politico-allegorica di Didone (rapporti con Antonio e Cleopatra).
+        </p>
+        <p class="mt-4 text-porfido/75 text-[14px] italic leading-relaxed">
+          G. P. Goold (<em>HSCP</em> 74, 1970) ha messo in guardia contro un'accettazione acritica di Servio, ma R. Kaster ne ha riabilitato la metodologia.
+        </p>
+      </div>
+
+      <div>
+        <div class="font-cap text-2xl text-inchiostro mb-2">Macrobio</div>
+        <div class="font-mono text-[10px] tracking-widest text-piombo mb-4">V sec. d.C. · <em>Saturnalia</em> IV–VI</div>
+        <p class="text-porfido/85 leading-relaxed">
+          Macrobio confronta Virgilio con i suoi modelli — Omero, Nevio, Ennio, Apollonio. È la <strong>prima grande lettura intertestuale</strong> dell'Eneide, fondamento di tutta la tradizione filologica successiva fino a Heinze.
+        </p>
+        <div class="mt-6 relief-card bg-inchiostro/5 border-inchiostro/10 p-5">
+          <div class="font-cap text-[10px] tracking-wider2 uppercase text-ossangue mb-2">— Esempio metodologico</div>
+          <p class="text-porfido/85 text-[15px] leading-relaxed">
+            <em>Sat.</em> 6.2.31: Macrobio mostra come Virgilio dipenda ampiamente da Nevio per la tempesta del libro I. La <em>correctio</em> virgiliana è già visibile agli antichi.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────────────────────────────────────────── -->
+<!-- ─── LETTERATURA COEVA ─── -->
+<!-- ──────────────────────────────────────────────────────── -->
+<section id="coeva" class="parallax min-h-[110vh]">
+  <div class="layer" data-speed="0.05"
+    style="background: linear-gradient(180deg, #0f0a07 0%, #1a120a 50%, #0f0a07 100%);"></div>
+  <div class="layer pointer-events-none" data-speed="0.25"
+    style="background: radial-gradient(50% 35% at 50% 50%, rgba(201,164,92,.10), transparent 70%);"></div>
+
+  <div class="content max-w-6xl mx-auto px-6 md:px-12 py-32">
+    <div class="hr-laurel mb-8">— Il dialogo del 19 a.C.</div>
+    <h2 class="font-cap font-medium text-4xl md:text-5xl lg:text-6xl text-travertino leading-[1.05] tracking-[0.02em] max-w-4xl">
+      Letteratura coeva:<br/>
+      Orazio, Properzio, <span class="italic font-normal text-oropallido">Livio.</span>
+    </h2>
+
+    <p class="mt-10 max-w-3xl text-travertino/85 text-lg leading-relaxed">
+      La storicizzazione virgiliana si inserisce in un dialogo serrato con i contemporanei. La poesia augustea costruisce in <em>parallelo</em> la stessa <em>origo gentis</em> — talvolta per amplificazione, talvolta per scarto deliberato.
+    </p>
+
+    <div class="mt-14 grid md:grid-cols-3 gap-6">
+      <div class="relief-card p-7">
+        <div class="font-cap text-[11px] tracking-wider2 uppercase text-oropallido mb-3">— Orazio</div>
+        <p class="text-travertino/85 leading-relaxed">
+          <em>Odi</em> I 37 su Cleopatra; III 1–6 <em>Odi Romanae</em>; <em>Carmen Sæculare</em> (17 a.C.). Condivide il programma celebrativo con maggiore esplicitezza panegirica. La sua <em>Cleopatra</em> (I 37) è, secondo Galinsky, il <strong>modello mediato</strong> per la Didone virgiliana.
+        </p>
+        <div class="mt-4 pt-4 border-t border-oropallido/15 font-serif italic text-oropallido text-[15px]">
+          «<em>Nunc est bibendum, nunc pede libero / pulsanda tellus…</em>» (I 37)
+        </div>
+      </div>
+
+      <div class="relief-card p-7">
+        <div class="font-cap text-[11px] tracking-wider2 uppercase text-oropallido mb-3">— Properzio</div>
+        <p class="text-travertino/85 leading-relaxed">
+          Libro IV, gli <em>Aitia</em> romane: tempio di Apollo Palatino (IV 6), Tarpeia (IV 4), Vertumno (IV 2). La sua «integrazione difficile» (La Penna 1977) è <strong>simmetrica</strong> a quella di Virgilio: anche lui celebra Augusto e contemporaneamente porta nel verso il rimpianto privato.
+        </p>
+        <div class="mt-4 pt-4 border-t border-oropallido/15 font-serif italic text-oropallido text-[15px]">
+          A. La Penna, <em>L'integrazione difficile. Un profilo di Properzio</em>, Einaudi 1977.
+        </div>
+      </div>
+
+      <div class="relief-card p-7">
+        <div class="font-cap text-[11px] tracking-wider2 uppercase text-oropallido mb-3">— Livio</div>
+        <p class="text-travertino/85 leading-relaxed">
+          <em>Ab Urbe Condita</em> I–V, composti negli anni 20 a.C. La prosa storica liviana e la poesia virgiliana costruiscono in parallelo la <em>origo gentis</em>, con sorprendenti coincidenze (cfr. T. P. Wiseman, <em>Clio's Cosmetics</em>, Leicester 1979).
+        </p>
+        <div class="mt-4 pt-4 border-t border-oropallido/15 font-serif italic text-oropallido text-[15px]">
+          Per Livio (come per Virgilio e Dionigi) la <em>fabula</em> di Enea era <em>historia</em>.
+        </div>
+      </div>
+    </div>
+
+    <!-- Ricezione successiva -->
+    <div class="mt-16 max-w-4xl border-l-2 border-oropallido pl-6">
+      <div class="font-cap text-[11px] tracking-wider2 uppercase text-oropallido mb-2">— Ricezione immediatamente successiva</div>
+      <p class="text-travertino/85 leading-relaxed">
+        L'Ovidio delle <em>Heroides</em> (Ep. 7, Didone a Enea) <strong>interpreta</strong> la storicizzazione virgiliana in chiave polemica — potenzialmente anti-augustea. Lucano nella <em>Pharsalia</em>, come ha mostrato Narducci, completa il cerchio: fa di Pompeo il <em>vero</em> Priamo.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────────────────────────────────────────── -->
+<!-- ─── BIBLIOGRAFIA ESSENZIALE ─── -->
+<!-- ──────────────────────────────────────────────────────── -->
+<section id="bibliografia" class="paper text-inchiostro py-28 md:py-36 relative overflow-hidden">
+  <div class="max-w-6xl mx-auto px-6 md:px-10 reveal">
+    <div class="flex items-center gap-4 mb-8">
+      <span class="text-ossangue font-cap text-[11px] tracking-wider2 uppercase">— Bibliografia</span>
+      <span class="flex-1 h-px bg-inchiostro/20"></span>
+      <span class="font-mono text-[10px] tracking-widest text-piombo">apparatus criticus</span>
+    </div>
+
+    <h2 class="font-cap font-medium text-4xl md:text-5xl lg:text-6xl leading-[1.1] tracking-[0.02em] text-inchiostro max-w-4xl">
+      Le opere <em class="text-ossangue italic font-normal">essenziali.</em>
+    </h2>
+
+    <!-- Edizioni & Commenti -->
+    <div class="mt-14">
+      <div class="font-cap text-sm tracking-wider2 text-ossangue mb-5">— I · Edizioni e commenti di riferimento</div>
+      <div class="grid md:grid-cols-2 gap-3">
+        <div class="border-l-2 border-oropallido pl-5 py-1">
+          <div class="font-cap text-[14px] text-inchiostro">Testo critico</div>
+          <div class="text-porfido/80 text-[14px] mt-1">G. B. Conte, <em>P. Vergilius Maro, Aeneis</em>, Bibliotheca Teubneriana, Berlin 2009.</div>
+        </div>
+        <div class="border-l-2 border-oropallido pl-5 py-1">
+          <div class="font-cap text-[14px] text-inchiostro">Libro I</div>
+          <div class="text-porfido/80 text-[14px] mt-1">R. G. Austin, Oxford 1971.</div>
+        </div>
+        <div class="border-l-2 border-oropallido pl-5 py-1">
+          <div class="font-cap text-[14px] text-inchiostro">Libro II</div>
+          <div class="text-porfido/80 text-[14px] mt-1">S. Casali, <em>Eneide 2</em>, Pisa 2017 (il più aggiornato) · R. G. Austin, Oxford 1964 · N. Horsfall, Brill 2008.</div>
+        </div>
+        <div class="border-l-2 border-oropallido pl-5 py-1">
+          <div class="font-cap text-[14px] text-inchiostro">Libro III</div>
+          <div class="text-porfido/80 text-[14px] mt-1">N. Horsfall, Brill 2006 (insuperato per <em>Realien</em>) · D. Nelis 2001 per l'apparato apolloniano.</div>
+        </div>
+        <div class="border-l-2 border-oropallido pl-5 py-1">
+          <div class="font-cap text-[14px] text-inchiostro">Libro IV</div>
+          <div class="text-porfido/80 text-[14px] mt-1">A. S. Pease, Cambridge MA 1935 (resta il commento più ricco al mondo) · R. G. Austin, Oxford 1955.</div>
+        </div>
+        <div class="border-l-2 border-oropallido pl-5 py-1">
+          <div class="font-cap text-[14px] text-inchiostro">Manuale aggiornato</div>
+          <div class="text-porfido/80 text-[14px] mt-1">S. Casali, <em>Virgilio: guida all'Eneide</em>, Carocci 2023.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sintesi critiche -->
+    <div class="mt-12">
+      <div class="font-cap text-sm tracking-wider2 text-ossangue mb-5">— II · Sintesi critiche obbligatorie</div>
+      <div class="grid md:grid-cols-2 gap-3">
+        <div class="bg-pergamena/70 border border-inchiostro/15 p-4">
+          <div class="font-cap text-[13px] text-inchiostro">P. Hardie</div>
+          <div class="text-porfido/75 text-[13px] mt-1"><em>Virgil's Aeneid: Cosmos and Imperium</em>, Oxford 1986.</div>
+        </div>
+        <div class="bg-pergamena/70 border border-inchiostro/15 p-4">
+          <div class="font-cap text-[13px] text-inchiostro">A. Parry · M. Putnam</div>
+          <div class="text-porfido/75 text-[13px] mt-1">«The Two Voices» (1963) · <em>The Poetry of the Aeneid</em> (1965).</div>
+        </div>
+        <div class="bg-pergamena/70 border border-inchiostro/15 p-4">
+          <div class="font-cap text-[13px] text-inchiostro">A. La Penna</div>
+          <div class="text-porfido/75 text-[13px] mt-1"><em>L'impossibile giustificazione della storia</em>, Laterza 2005.</div>
+        </div>
+        <div class="bg-pergamena/70 border border-inchiostro/15 p-4">
+          <div class="font-cap text-[13px] text-inchiostro">G. B. Conte</div>
+          <div class="text-porfido/75 text-[13px] mt-1"><em>Memoria dei poeti</em> (1974) · <em>L'epica del sentimento</em> (2002).</div>
+        </div>
+        <div class="bg-pergamena/70 border border-inchiostro/15 p-4">
+          <div class="font-cap text-[13px] text-inchiostro">A. Barchiesi</div>
+          <div class="text-porfido/75 text-[13px] mt-1"><em>La traccia del modello</em>, Pisa 1984.</div>
+        </div>
+        <div class="bg-pergamena/70 border border-inchiostro/15 p-4">
+          <div class="font-cap text-[13px] text-inchiostro">L. Morgan</div>
+          <div class="text-porfido/75 text-[13px] mt-1"><em>The Aesthetics of the Aeneid</em>, Cambridge 2010.</div>
+        </div>
+        <div class="bg-pergamena/70 border border-inchiostro/15 p-4">
+          <div class="font-cap text-[13px] text-inchiostro">E. Narducci</div>
+          <div class="text-porfido/75 text-[13px] mt-1"><em>La provvidenza crudele</em>, Pisa 1979.</div>
+        </div>
+        <div class="bg-pergamena/70 border border-inchiostro/15 p-4">
+          <div class="font-cap text-[13px] text-inchiostro">J. O'Hara</div>
+          <div class="text-porfido/75 text-[13px] mt-1"><em>Death and the Optimistic Prophecy</em>, Princeton 1990.</div>
+        </div>
+        <div class="bg-pergamena/70 border border-inchiostro/15 p-4">
+          <div class="font-cap text-[13px] text-inchiostro">K. Galinsky</div>
+          <div class="text-porfido/75 text-[13px] mt-1"><em>Augustan Culture</em>, Princeton 1996.</div>
+        </div>
+        <div class="bg-pergamena/70 border border-inchiostro/15 p-4">
+          <div class="font-cap text-[13px] text-inchiostro">P. Zanker</div>
+          <div class="text-porfido/75 text-[13px] mt-1"><em>Augustus und die Macht der Bilder</em>, München 1987.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Nodi specifici -->
+    <div class="mt-12 grid md:grid-cols-2 gap-8">
+      <div>
+        <div class="font-cap text-sm tracking-wider2 text-ossangue mb-4">— III · Nodo Didone-Cleopatra</div>
+        <p class="text-porfido/85 leading-relaxed text-[15px]">
+          Da leggere in sequenza: <strong>Pease 1935</strong>; J. M. Benario (<em>Vergilius</em> 16, 1970); K. Galinsky 2003; per la critica La Penna e Lyne 1987.
+        </p>
+      </div>
+      <div>
+        <div class="font-cap text-sm tracking-wider2 text-ossangue mb-4">— IV · Nodo Priamo-Pompeo</div>
+        <p class="text-porfido/85 leading-relaxed text-[15px]">
+          Servio <em>ad Aen.</em> 2.557; <strong>A. M. Bowie (<em>CQ</em> 40, 1990)</strong>; S. Hinds (<em>Allusion and Intertext</em>, 1998, cap. 1); commenti di Horsfall (2008) e Casali (2017).
+        </p>
+      </div>
+      <div>
+        <div class="font-cap text-sm tracking-wider2 text-ossangue mb-4">— V · La <em>correctio</em> come strumento</div>
+        <p class="text-porfido/85 leading-relaxed text-[15px]">
+          G. B. Conte, <em>L'epica del sentimento</em> (2002); R. Hexter, «Imitating Troy» (1999); D. Nelis 2001 per la romanizzazione di Apollonio.
+        </p>
+      </div>
+      <div>
+        <div class="font-cap text-sm tracking-wider2 text-ossangue mb-4">— VI · Soglia di approfondimento</div>
+        <p class="text-porfido/85 leading-relaxed text-[15px]">
+          Per la ricezione: Ovidio, <em>Heroides</em> Ep. 7 (Didone a Enea); Lucano, <em>Pharsalia</em> — che fa di Pompeo il vero Priamo.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────────────────────────────────────────── -->
+<!-- ─── CAVEATS / Note metodologiche ─── -->
+<!-- ──────────────────────────────────────────────────────── -->
+<section id="caveats" class="parallax min-h-[110vh]">
+  <div class="layer" data-speed="0.05"
+    style="background: linear-gradient(180deg, #0d0a07 0%, #1a0c08 50%, #0d0a07 100%);"></div>
+  <div class="layer pointer-events-none" data-speed="0.3"
+    style="background: repeating-linear-gradient(45deg, rgba(122,26,26,.04) 0 2px, transparent 2px 80px);"></div>
+
+  <div class="content max-w-5xl mx-auto px-6 md:px-12 py-32">
+    <div class="hr-laurel mb-8">— Avvertenze metodologiche</div>
+    <h2 class="font-cap font-medium text-4xl md:text-5xl lg:text-6xl text-travertino leading-[1.05] tracking-[0.02em]">
+      <em class="italic font-normal text-oropallido">Caveats:</em><br/>
+      i limiti della storicizzazione.
+    </h2>
+
+    <p class="mt-10 text-travertino/85 text-lg leading-relaxed max-w-3xl">
+      Nessuna lettura allegorica è univoca. La filologia onesta convive con i propri dubbi.
+    </p>
+
+    <ol class="mt-14 space-y-6">
+      <li class="relief-card p-6 flex gap-5">
+        <div class="font-cap text-3xl text-oropallido shrink-0 w-12">I.</div>
+        <p class="text-travertino/85 leading-relaxed">
+          L'identificazione <strong>Didone-Cleopatra</strong> resta una <em>tendenza interpretativa</em>, non un dato testuale. L'Eneide non contiene riferimenti espliciti alla Tolemaide. La lettura intertestuale (Arianna/Medea) coesiste con quella allegorica.
+        </p>
+      </li>
+      <li class="relief-card p-6 flex gap-5">
+        <div class="font-cap text-3xl text-oropallido shrink-0 w-12">II.</div>
+        <p class="text-travertino/85 leading-relaxed">
+          La <strong>datazione</strong> esatta dei singoli libri è incerta. Alcuni studiosi (Berres, Günther) ipotizzano redazione discontinua, col libro III come uno dei più antichi; la maggioranza segue l'ordine attuale.
+        </p>
+      </li>
+      <li class="relief-card p-6 flex gap-5">
+        <div class="font-cap text-3xl text-oropallido shrink-0 w-12">III.</div>
+        <p class="text-travertino/85 leading-relaxed">
+          La nozione di «<strong>propaganda augustea</strong>» è oggi contestata. Galinsky (1996) preferisce parlare di <em>cultura augustea</em> o <em>auctoritas</em> diffusa, evitando il modello propagandistico unidirezionale.
+        </p>
+      </li>
+      <li class="relief-card p-6 flex gap-5">
+        <div class="font-cap text-3xl text-oropallido shrink-0 w-12">IV.</div>
+        <p class="text-travertino/85 leading-relaxed">
+          La lettura <strong>post-coloniale</strong> (Quint 1993, Quinn 2018) ha aggiunto prospettiva sull'alterità mediterranea, ma è ancora poco integrata con la tradizione filologica italiana.
+        </p>
+      </li>
+      <li class="relief-card p-6 flex gap-5">
+        <div class="font-cap text-3xl text-oropallido shrink-0 w-12">V.</div>
+        <p class="text-travertino/85 leading-relaxed">
+          La distinzione fra «<strong>mito</strong>» e «<strong>storia</strong>» nel mondo antico non è quella moderna. Per Virgilio, Livio e Dionigi la <em>fabula</em> di Enea era <em>historia</em>. La categoria «storicizzazione» va maneggiata con cautela ermeneutica.
+        </p>
+      </li>
+      <li class="relief-card p-6 flex gap-5">
+        <div class="font-cap text-3xl text-oropallido shrink-0 w-12">VI.</div>
+        <p class="text-travertino/85 leading-relaxed">
+          Alcune attribuzioni allegoriche (Priamo = Pompeo) sono solidamente difese ma restano <em>interpretazioni</em>. Hinds (1998) le legge come «riflessive» e bidirezionali, non come chiavi univoche.
+        </p>
+      </li>
+      <li class="relief-card p-6 flex gap-5">
+        <div class="font-cap text-3xl text-oropallido shrink-0 w-12">VII.</div>
+        <p class="text-travertino/85 leading-relaxed">
+          La categoria <strong><em>pietas</em>/<em>furor</em></strong> è strumento ermeneutico potente ma va applicata con misura. Virgilio non la espone come sistema, e ridurre ogni personaggio all'una o all'altra polarità rischia la schematizzazione. <strong>Turno</strong>, in particolare, è figura più complessa del puro <em>furor</em>.
+        </p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ──────────────────────────────────────────────────────── -->
+<!-- ─── EPILOGO ─── -->
+<!-- ──────────────────────────────────────────────────────── -->
+<section class="paper text-inchiostro py-32 relative overflow-hidden">
+  <div class="max-w-4xl mx-auto px-6 md:px-10 text-center reveal">
+    <div class="font-cap text-3xl md:text-4xl tracking-[0.42em] text-ossangue inline-block px-8 py-3 border border-ossangue">SPQR</div>
+
+    <h2 class="mt-10 font-cap font-medium text-3xl md:text-5xl leading-[1.15] tracking-[0.03em] text-inchiostro">
+      La storicizzazione virgiliana<br/><span class="text-ossangue italic font-normal">è tragica.</span>
+    </h2>
+
+    <p class="mt-10 text-lg md:text-xl text-porfido/90 leading-relaxed">
+      La <em>pietas</em> vince — ma a prezzo di vittime innocenti. Didone, Turno, Amata: il <em>furor</em> non si lascia eliminare del tutto, e la maledizione di una regina diventa, secoli dopo, l'esercito di Annibale alle porte di Roma.
+    </p>
+    <p class="mt-5 text-lg md:text-xl text-porfido/90 leading-relaxed">
+      Non c'è trionfo senza tragedia. Non c'è Roma senza il sangue di chi le si è opposto.
+    </p>
+
+    <div class="mt-14 hr-laurel max-w-md mx-auto" style="color: rgba(122,26,26,.65)">— Finis Operis —</div>
+  </div>
+</section>
+
+<!-- ──────────────────────────────────────────────────────── -->
+<!-- ─── FOOTER / SIGNATURE BOTTOM ─── -->
+<!-- ──────────────────────────────────────────────────────── -->
+<footer class="bg-notte text-travertino py-20 px-6 md:px-12 border-t border-oropallido/20">
+  <div class="max-w-7xl mx-auto">
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-12">
+      <div>
+        <div class="font-cap text-[10px] tracking-wider2 uppercase text-oropallido/70 mb-3">— Edizione, commento &amp; design</div>
+        <div class="font-cap font-semibold text-3xl md:text-4xl tracking-[0.18em] text-travertino">ELIA DIEGO D'ANNA</div>
+        <div class="mt-3 font-mono text-[11px] tracking-widest text-travertino/40">Monografia parallax · Æneis I–IV · MMXXVI</div>
+      </div>
+      <div class="md:text-right max-w-md">
+        <p class="font-serif italic text-xl md:text-2xl text-oropallido leading-snug">
+          «Tantæ molis erat Romanam condere gentem.»
+        </p>
+        <div class="mt-3 font-cap text-[11px] tracking-wider2 uppercase text-travertino/50">— Aen. I, 33</div>
+      </div>
+    </div>
+
+    <div class="mt-16 pt-8 border-t border-travertino/10 flex flex-wrap justify-between font-cap text-[10px] tracking-wider2 uppercase text-travertino/45 gap-4">
+      <span>Æneis</span>
+      <span>I · Tempesta</span>
+      <span>II · Troia</span>
+      <span>III · Viaggio</span>
+      <span>IV · Didone</span>
+      <span>EDD &middot; ✦</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ─── PARALLAX ENGINE ─────────────────────────────────────────
+  const sections = document.querySelectorAll('.parallax');
+  let ticking = false;
+
+  function updateParallax() {
+    const vh = window.innerHeight;
+    sections.forEach(section => {
+      const rect = section.getBoundingClientRect();
+      // only animate if near viewport
+      if (rect.bottom < -200 || rect.top > vh + 200) return;
+      // progress: 0 when section bottom touches viewport top, 1 when section top touches viewport bottom
+      const center = rect.top - vh;            // negative as we scroll past
+      const layers = section.querySelectorAll('.layer');
+      layers.forEach(layer => {
+        const speed = parseFloat(layer.dataset.speed || 0.2);
+        // dampened so layers never drift outside the over-extended inset
+        const offset = -center * speed * 0.18;
+        layer.style.transform = `translate3d(0, ${offset.toFixed(2)}px, 0)`;
+      });
+    });
+    ticking = false;
+  }
+
+  function onScroll() {
+    if (!ticking) {
+      requestAnimationFrame(updateParallax);
+      ticking = true;
+    }
+    // progress bar
+    const h = document.documentElement;
+    const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+    document.getElementById('progress').style.width = pct + '%';
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', updateParallax);
+  updateParallax();
+
+  // ─── REVEAL ON SCROLL ────────────────────────────────────────
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('in');
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>

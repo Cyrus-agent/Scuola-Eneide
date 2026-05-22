@@ -1,0 +1,937 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Eneide — I primi quattro libri · Elia Diego D'Anna</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --travertino:        #ede3d2;
+    --travertino-scuro:  #d9cdb6;
+    --pergamena:         #f5ecd9;
+    --inchiostro:        #1a140d;
+    --inchiostro-soft:   #3a2f23;
+    --ossangue:          #7a1a1a;
+    --ossangue-scuro:    #4a0e0e;
+    --oro-antico:        #a07838;
+    --oro-pallido:       #c9a45c;
+    --porfido:           #3d2828;
+    --piombo:            #5a4b3a;
+    --linea:             rgba(26,20,13,.18);
+    --linea-soft:        rgba(26,20,13,.08);
+
+    --font-cap: "Cinzel", "Trajan Pro", serif;
+    --font-serif: "EB Garamond", "Garamond", "Times New Roman", serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body {
+    font-family: var(--font-serif);
+    color: var(--inchiostro);
+    background: var(--travertino);
+    line-height: 1.55;
+    font-size: 19px;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* TRAVERTINE PAPER TEXTURE — layered gradients only */
+  body {
+    background-color: #ede3d2;
+    background-image:
+      radial-gradient(1200px 800px at 10% -10%, rgba(160,120,56,.10), transparent 60%),
+      radial-gradient(900px 600px at 110% 10%, rgba(122,26,26,.06), transparent 55%),
+      radial-gradient(700px 500px at 30% 110%, rgba(60,40,20,.08), transparent 60%),
+      repeating-linear-gradient(92deg,
+        rgba(90,60,20,.022) 0 2px,
+        rgba(0,0,0,0) 2px 6px),
+      repeating-linear-gradient(178deg,
+        rgba(90,60,20,.018) 0 1px,
+        rgba(0,0,0,0) 1px 9px);
+    background-attachment: fixed, fixed, fixed, fixed, fixed;
+  }
+
+  a { color: var(--ossangue); text-decoration: none; border-bottom: 1px solid rgba(122,26,26,.4); transition: color .2s, border-color .2s;}
+  a:hover { color: var(--ossangue-scuro); border-color: var(--ossangue-scuro);}
+
+  /* ───────── SIGNATURE BAR ───────── */
+  .signature-bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 32px;
+    font-family: var(--font-cap);
+    font-size: 11px;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--inchiostro-soft);
+    border-bottom: 1px solid var(--linea);
+    background: rgba(245,236,217,.55);
+    backdrop-filter: blur(3px);
+  }
+  .signature-bar .left { display:flex; align-items:center; gap: 14px; }
+  .signature-bar .sigil {
+    width: 22px; height: 22px;
+    display: inline-flex; align-items:center; justify-content:center;
+    border: 1px solid var(--ossangue);
+    color: var(--ossangue);
+    font-family: var(--font-cap);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+  .signature-bar .author { color: var(--ossangue); letter-spacing: .32em; }
+  .signature-bar .meta { color: var(--piombo); }
+
+  /* ───────── HERO ───────── */
+  .hero {
+    position: relative;
+    padding: 110px 32px 90px;
+    text-align: center;
+    overflow: hidden;
+    border-bottom: 1px solid var(--linea);
+  }
+  .hero::before {
+    /* faint laurel-arch marker — pure CSS, no fake illustration */
+    content: "";
+    position:absolute; inset:0;
+    background:
+      radial-gradient(420px 220px at 50% 0%, rgba(122,26,26,.12), transparent 70%),
+      radial-gradient(900px 380px at 50% 100%, rgba(160,120,56,.10), transparent 70%);
+    pointer-events:none;
+  }
+  .hero .eyebrow {
+    font-family: var(--font-cap);
+    font-size: 12px;
+    letter-spacing: .42em;
+    text-transform: uppercase;
+    color: var(--ossangue);
+    margin-bottom: 26px;
+  }
+  .hero .eyebrow .rule { display:inline-block; width: 60px; height:1px; background: var(--ossangue); vertical-align: middle; margin: 0 14px; opacity:.6; }
+
+  .hero h1 {
+    font-family: var(--font-cap);
+    font-weight: 600;
+    font-size: clamp(48px, 8.4vw, 128px);
+    line-height: 1.02;
+    letter-spacing: .04em;
+    margin: 0 0 8px;
+    color: var(--inchiostro);
+    text-shadow: 0 1px 0 rgba(255,255,255,.4);
+  }
+  .hero h1 .accent { color: var(--ossangue-scuro); font-style: normal; }
+  .hero .subtitle {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(20px, 2.2vw, 28px);
+    color: var(--inchiostro-soft);
+    max-width: 780px;
+    margin: 22px auto 0;
+    line-height: 1.45;
+  }
+  .hero .latin {
+    margin-top: 48px;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 22px;
+    color: var(--porfido);
+    letter-spacing: .02em;
+  }
+  .hero .latin .src {
+    display: block;
+    margin-top: 8px;
+    font-family: var(--font-cap);
+    font-style: normal;
+    font-size: 10px;
+    letter-spacing: .35em;
+    color: var(--piombo);
+  }
+
+  /* TOC strip */
+  .toc {
+    display:flex; justify-content:center; gap: 0;
+    margin: 60px auto 0;
+    max-width: 980px;
+    border-top: 1px solid var(--linea);
+    border-bottom: 1px solid var(--linea);
+    background: rgba(245,236,217,.5);
+  }
+  .toc a {
+    flex: 1;
+    padding: 18px 12px;
+    text-align:center;
+    border-bottom:none;
+    border-right: 1px solid var(--linea-soft);
+    font-family: var(--font-cap);
+    font-size: 12px;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--inchiostro);
+    transition: background .25s, color .25s;
+  }
+  .toc a:last-child { border-right:none; }
+  .toc a:hover { background: rgba(122,26,26,.07); color: var(--ossangue-scuro); }
+  .toc a .num { display:block; font-size: 18px; letter-spacing: 0; color: var(--ossangue); margin-bottom:6px; }
+
+  /* ───────── INTRO ───────── */
+  .intro {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 90px 32px 70px;
+    border-bottom: 1px solid var(--linea);
+  }
+  .intro .label {
+    font-family: var(--font-cap);
+    font-size: 11px;
+    letter-spacing: .38em;
+    text-transform: uppercase;
+    color: var(--ossangue);
+    margin-bottom: 18px;
+  }
+  .intro h2 {
+    font-family: var(--font-cap);
+    font-weight: 500;
+    font-size: clamp(28px, 3.6vw, 44px);
+    line-height: 1.15;
+    letter-spacing: .03em;
+    margin: 0 0 24px;
+  }
+  .intro p {
+    font-size: 20px;
+    line-height: 1.65;
+    color: var(--inchiostro-soft);
+    margin: 0 0 18px;
+  }
+  .intro p .dropcap {
+    float: left;
+    font-family: var(--font-cap);
+    font-weight: 600;
+    font-size: 76px;
+    line-height: .85;
+    padding: 8px 14px 0 0;
+    color: var(--ossangue);
+  }
+  .intro .keypair {
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 36px;
+    padding-top: 30px;
+    border-top: 1px solid var(--linea-soft);
+  }
+  .intro .keypair .term {
+    font-family: var(--font-cap);
+    font-size: 14px;
+    letter-spacing: .25em;
+    color: var(--ossangue);
+    margin-bottom: 8px;
+  }
+  .intro .keypair .def {
+    font-size: 17px;
+    color: var(--inchiostro-soft);
+    line-height: 1.55;
+  }
+
+  /* ───────── BOOK SECTIONS ───────── */
+  .libro {
+    position: relative;
+    padding: 110px 32px 100px;
+    border-bottom: 1px solid var(--linea);
+  }
+  .libro.alt { background: rgba(217,205,182,.28); }
+  .libro-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 70px;
+    align-items: start;
+  }
+  .libro .lead .num-block {
+    display:flex; align-items:baseline; gap: 18px;
+    margin-bottom: 18px;
+  }
+  .libro .lead .roman {
+    font-family: var(--font-cap);
+    font-weight: 700;
+    font-size: 96px;
+    line-height: 1;
+    color: var(--ossangue);
+    letter-spacing: .04em;
+  }
+  .libro .lead .roman .dot { color: var(--inchiostro); opacity:.4; }
+  .libro .lead .booklabel {
+    font-family: var(--font-cap);
+    font-size: 12px;
+    letter-spacing: .42em;
+    text-transform: uppercase;
+    color: var(--inchiostro-soft);
+  }
+  .libro .lead h3 {
+    font-family: var(--font-cap);
+    font-weight: 500;
+    font-size: clamp(34px, 4.6vw, 56px);
+    line-height: 1.1;
+    letter-spacing: .025em;
+    margin: 0 0 22px;
+  }
+  .libro .lead .verse {
+    border-left: 2px solid var(--ossangue);
+    padding: 6px 0 6px 22px;
+    margin: 26px 0 30px;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 22px;
+    color: var(--porfido);
+    line-height: 1.45;
+  }
+  .libro .lead .verse .ref {
+    display:block;
+    margin-top: 10px;
+    font-family: var(--font-cap);
+    font-style: normal;
+    font-size: 10px;
+    letter-spacing: .32em;
+    color: var(--piombo);
+  }
+  .libro .lead p {
+    font-size: 19px;
+    line-height: 1.65;
+    color: var(--inchiostro-soft);
+    margin: 0 0 16px;
+  }
+
+  /* Side column — image + key motifs */
+  .libro .side .plate {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    background:
+      repeating-linear-gradient(135deg,
+        rgba(60,40,20,.10) 0 2px,
+        rgba(60,40,20,.04) 2px 14px),
+      linear-gradient(180deg, #c8b48a, #8a6b3d 70%, #5c421f);
+    border: 1px solid rgba(60,40,20,.4);
+    box-shadow:
+      0 1px 0 rgba(255,255,255,.4) inset,
+      0 30px 60px -30px rgba(60,40,20,.5);
+    overflow: hidden;
+  }
+  .libro .side .plate::before {
+    /* texture noise via gradient stack */
+    content:"";
+    position:absolute; inset:0;
+    background:
+      radial-gradient(120% 80% at 30% 20%, rgba(255,240,210,.18), transparent 60%),
+      radial-gradient(80% 60% at 80% 90%, rgba(0,0,0,.25), transparent 65%);
+    mix-blend-mode: overlay;
+  }
+  .libro .side .plate .placeholder {
+    position:absolute;
+    inset: 0;
+    display:flex;
+    flex-direction: column;
+    align-items:center;
+    justify-content:center;
+    gap: 8px;
+    color: rgba(255,243,220,.85);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    text-align:center;
+    padding: 24px;
+  }
+  .libro .side .plate .placeholder .glyph {
+    font-family: var(--font-cap);
+    font-size: 42px;
+    letter-spacing: .12em;
+    color: rgba(255,243,220,.92);
+    opacity: .9;
+    border: 1px solid rgba(255,243,220,.6);
+    padding: 14px 22px;
+    margin-bottom: 8px;
+  }
+  .libro .side .plate .placeholder small {
+    opacity: .7;
+    font-size: 10px;
+    max-width: 240px;
+    line-height: 1.4;
+  }
+  .libro .side .caption {
+    margin-top: 14px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: .12em;
+    color: var(--piombo);
+    text-transform: uppercase;
+  }
+  .libro .side .caption .num { color: var(--ossangue); }
+
+  /* Motifs grid */
+  .motifs {
+    margin-top: 38px;
+    display:grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--linea);
+    border: 1px solid var(--linea);
+  }
+  .motifs .cell {
+    background: rgba(245,236,217,.7);
+    padding: 18px 18px 20px;
+  }
+  .motifs .cell .h {
+    font-family: var(--font-cap);
+    font-size: 11px;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--ossangue);
+    margin-bottom: 8px;
+  }
+  .motifs .cell .b {
+    font-size: 15.5px;
+    color: var(--inchiostro-soft);
+    line-height: 1.5;
+  }
+
+  /* Pull-quote */
+  .pullquote {
+    max-width: 1240px;
+    margin: 60px auto 0;
+    padding: 40px 60px;
+    border-top: 1px solid var(--linea-soft);
+    border-bottom: 1px solid var(--linea-soft);
+    text-align: center;
+  }
+  .pullquote q {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(22px, 2.6vw, 30px);
+    color: var(--porfido);
+    line-height: 1.45;
+    quotes: "«" "»";
+  }
+  .pullquote .attr {
+    margin-top: 14px;
+    font-family: var(--font-cap);
+    font-size: 11px;
+    letter-spacing: .35em;
+    text-transform: uppercase;
+    color: var(--piombo);
+  }
+
+  /* ───────── EPILOGO ───────── */
+  .epilogo {
+    padding: 110px 32px 100px;
+    text-align: center;
+    border-bottom: 1px solid var(--linea);
+  }
+  .epilogo .crest {
+    font-family: var(--font-cap);
+    font-weight: 700;
+    font-size: 32px;
+    letter-spacing: .35em;
+    color: var(--ossangue);
+    padding: 10px 22px;
+    border: 1px solid var(--ossangue);
+    display: inline-block;
+    margin-bottom: 28px;
+  }
+  .epilogo h2 {
+    font-family: var(--font-cap);
+    font-weight: 500;
+    font-size: clamp(28px, 3.4vw, 42px);
+    letter-spacing: .04em;
+    margin: 0 0 22px;
+  }
+  .epilogo p {
+    max-width: 720px;
+    margin: 0 auto 18px;
+    color: var(--inchiostro-soft);
+    font-size: 19px;
+    line-height: 1.65;
+  }
+  .epilogo .duality {
+    display:grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 30px;
+    align-items:center;
+    max-width: 800px;
+    margin: 50px auto 0;
+  }
+  .epilogo .duality .col .word {
+    font-family: var(--font-cap);
+    font-weight: 600;
+    font-size: 32px;
+    letter-spacing: .12em;
+    color: var(--ossangue);
+    margin-bottom: 10px;
+  }
+  .epilogo .duality .col .gloss {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 17px;
+    color: var(--inchiostro-soft);
+    line-height: 1.45;
+  }
+  .epilogo .duality .vs {
+    font-family: var(--font-cap);
+    color: var(--piombo);
+    font-size: 11px;
+    letter-spacing: .3em;
+  }
+
+  /* ───────── FOOTER ───────── */
+  .footer {
+    padding: 60px 32px 50px;
+    background: var(--inchiostro);
+    color: var(--travertino);
+    position: relative;
+  }
+  .footer-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    display:flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .footer .signoff {
+    display:flex; flex-direction:column; gap: 6px;
+  }
+  .footer .signoff .label {
+    font-family: var(--font-cap);
+    font-size: 10px;
+    letter-spacing: .4em;
+    text-transform: uppercase;
+    color: var(--oro-pallido);
+  }
+  .footer .signoff .name {
+    font-family: var(--font-cap);
+    font-weight: 600;
+    font-size: 22px;
+    letter-spacing: .12em;
+    color: var(--travertino);
+  }
+  .footer .right {
+    text-align: right;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: .12em;
+    color: rgba(237,227,210,.55);
+    line-height: 1.7;
+  }
+  .footer .right .latin {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 15px;
+    color: var(--oro-pallido);
+    letter-spacing: .02em;
+    margin-bottom: 8px;
+    display:block;
+  }
+
+  .footer .strip {
+    margin-top: 36px;
+    padding-top: 26px;
+    border-top: 1px solid rgba(237,227,210,.12);
+    display:flex; justify-content:space-between; flex-wrap:wrap;
+    font-family: var(--font-cap);
+    font-size: 10px;
+    letter-spacing: .38em;
+    text-transform: uppercase;
+    color: rgba(237,227,210,.6);
+    max-width: 1240px;
+    margin-left:auto; margin-right:auto;
+  }
+
+  /* ──── responsive ──── */
+  @media (max-width: 880px) {
+    .libro-inner { grid-template-columns: 1fr; gap: 40px; }
+    .libro .lead .roman { font-size: 72px; }
+    .intro .keypair { grid-template-columns: 1fr; }
+    .toc { flex-wrap: wrap; }
+    .toc a { flex: 1 0 50%; border-bottom: 1px solid var(--linea-soft); }
+    .signature-bar { padding: 12px 18px; font-size: 10px; }
+    .signature-bar .meta { display:none; }
+    .pullquote { padding: 30px 22px; }
+    .epilogo .duality { grid-template-columns: 1fr; gap: 16px; }
+    .epilogo .duality .vs { display:none;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ── TOP SIGNATURE ── -->
+<div class="signature-bar">
+  <div class="left">
+    <span class="sigil">ED</span>
+    <span class="author">Elia Diego D'Anna</span>
+  </div>
+  <div class="meta">Storicizzazione · Libri I–IV · Mmxxvi</div>
+</div>
+
+<!-- ── HERO ── -->
+<header class="hero">
+  <div class="eyebrow"><span class="rule"></span>Publius Vergilius Maro<span class="rule"></span></div>
+  <h1>Æ N E I S<br /><span class="accent">·  I — IV  ·</span></h1>
+  <p class="subtitle">La storicizzazione del mito troiano e l'invenzione di Roma — un viaggio attraverso i primi quattro libri dell'Eneide.</p>
+  <div class="latin">
+    «Arma virumque cano, Troiæ qui primus ab oris …»
+    <span class="src">Aeneis I, 1</span>
+  </div>
+
+  <nav class="toc">
+    <a href="#libro-i"><span class="num">I</span>Tempesta &amp; Profezia</a>
+    <a href="#libro-ii"><span class="num">II</span>Caduta di Troia</a>
+    <a href="#libro-iii"><span class="num">III</span>Il Viaggio</a>
+    <a href="#libro-iv"><span class="num">IV</span>Didone &amp; Cartagine</a>
+  </nav>
+</header>
+
+<!-- ── INTRO ── -->
+<section class="intro">
+  <div class="label">— Prologo</div>
+  <h2>Come Virgilio trasformò il mito in storia di Roma</h2>
+  <p>
+    <span class="dropcap">N</span>ei dieci anni successivi alla battaglia di Azio (31 a.C.), mentre Ottaviano stabilizzava il principato, Virgilio compose i primi quattro libri dell'Eneide come un'unica grande macchina di <em>storicizzazione</em>: il mito troiano non è più ornamento, ma <em>causa prima</em> della storia romana, e il viaggio di Enea diventa il preludio strutturale dell'<em>urbs</em> e dell'<em>orbis</em> di Augusto.
+  </p>
+  <p>
+    Profezie <em>ex eventu</em>, ekphrasis monumentali, <em>correctio</em> dei modelli omerici ed ellenistici, eziologie geografiche: ogni dispositivo poetico salda il <em>fatum</em> mitico al tempo storico romano. Il motore etico è la tensione fra due forze opposte — <em>pietas</em> e <em>furor</em> — proiettata sulla vittoria di Augusto sulle guerre civili.
+  </p>
+
+  <div class="keypair">
+    <div>
+      <div class="term">— Pietas</div>
+      <div class="def">La virtù di chi sacrifica i legami privati al bene collettivo. Enea abbandona Didone, lascia Troia in fiamme, vincola il proprio cuore al <em>fatum</em>.</div>
+    </div>
+    <div>
+      <div class="term">— Furor</div>
+      <div class="def">La forza che si oppone al destino per orgoglio, amore o vendetta. È il <em>Furor impius</em> incatenato del libro I — ma la storia mostra che non si lascia mai eliminare del tutto.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────── LIBRO I ─────────────────────── -->
+<section id="libro-i" class="libro">
+  <div class="libro-inner">
+    <div class="lead">
+      <div class="num-block">
+        <span class="roman">I<span class="dot">.</span></span>
+        <span class="booklabel">Liber Primus</span>
+      </div>
+      <h3>Tempesta, Profezia, Ekphrasis</h3>
+
+      <div class="verse">
+        Sunt lacrimæ rerum et mentem mortalia tangunt.
+        <span class="ref">Aen. I, 462</span>
+      </div>
+
+      <p>
+        Il poema si apre con un atto di <em>correctio</em>: Giunone scatena la tempesta come Poseidone nell'<em>Odissea</em>, ma Nettuno la placa con la sola <em>auctoritas</em> — la natura non è caos, obbedisce a un <em>imperium</em>. Il <em>simile</em> del «<em>pius vir</em>» che seda la sommossa popolare è il ritratto trasparente del <em>princeps</em> dopo Azio.
+      </p>
+      <p>
+        Al cuore del libro, il discorso di Giove a Venere (I 257–296) comprime in trenta versi più di un millennio: Enea, Ascanio, Alba Longa, Romolo, Cesare, Augusto. La folgorante formula <em>imperium sine fine dedi</em> risponde teologicamente alla pretesa cartaginese di Giunone, e annuncia la chiusura delle porte del tempio di Giano sul <em>Furor impius</em> incatenato.
+      </p>
+      <p>
+        Infine, le scene troiane affrescate sul tempio di Giunone a Cartagine: il dolore di Enea trasforma l'evento omerico in tradizione iconografica già canonizzata. È la prima <em>monumentalizzazione</em> del mito.
+      </p>
+    </div>
+
+    <aside class="side">
+      <div class="plate" role="img" aria-label="Ricostruzione: la tempesta e Nettuno che placa i flutti">
+        <div class="placeholder">
+          <span class="glyph">N</span>
+          <span>Tempesta · Nettuno placat undas</span>
+          <small>placeholder — affresco / ricostruzione pittorica della tempesta del libro I</small>
+        </div>
+      </div>
+      <div class="caption"><span class="num">PL.&nbsp;I</span> &nbsp;·&nbsp; Tempestas et Quos ego (Verg. <em>Aen.</em> I, 81–156)</div>
+
+      <div class="motifs">
+        <div class="cell">
+          <div class="h">— Profezia di Giove</div>
+          <div class="b">Trent'anni di Ascanio, trecento di Alba Longa, mille di Roma: la storia si dispiega come destino.</div>
+        </div>
+        <div class="cell">
+          <div class="h">— Imperium sine fine</div>
+          <div class="b">Risposta teologica diretta alla pretesa di Giunone (I 12–22): Roma vince Cartagine già nel cielo.</div>
+        </div>
+        <div class="cell">
+          <div class="h">— Furor impius</div>
+          <div class="b">Le porte di Giano si chiudono, il Furore è legato — ma non eliminato.</div>
+        </div>
+        <div class="cell">
+          <div class="h">— Sunt lacrimæ rerum</div>
+          <div class="b">Il pianto delle cose: prima storicizzazione interna del mito, già divenuto monumento.</div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="pullquote">
+    <q>La tempesta è allegoria delle guerre civili — Antonio e Cleopatra come venti scatenati — e il suo placarsi è la <em>pax Augusta</em>.</q>
+    <div class="attr">— Lettura ideologica (Hardie 1986)</div>
+  </div>
+</section>
+
+<!-- ─────────────────────── LIBRO II ─────────────────────── -->
+<section id="libro-ii" class="libro alt">
+  <div class="libro-inner">
+    <div class="lead">
+      <div class="num-block">
+        <span class="roman">II<span class="dot">.</span></span>
+        <span class="booklabel">Liber Secundus</span>
+      </div>
+      <h3>La Notte di Troia</h3>
+
+      <div class="verse">
+        Iacet ingens litore truncus, avulsumque umeris caput<br />
+        et sine nomine corpus.
+        <span class="ref">Aen. II, 557–558</span>
+      </div>
+
+      <p>
+        Enea racconta a Didone l'ultima notte di Ilio: il cavallo, l'inganno di Sinone, le mura espugnate, gli dèi che — visibili solo grazie all'intervento di Venere — smantellano la città. La caduta dell'<em>urbs</em> diventa <em>archetipo</em> di ogni città distrutta dalle guerre romane: Perugia, Cartagine, Numanzia.
+      </p>
+      <p>
+        Sul lido giace Priamo — <em>ingens truncus</em>, capo strappato, corpo senza nome. Già Servio vi leggeva l'ombra di Pompeo Magno decapitato a Pelusio nel 48 a.C. (<em>«non magnus, sed ingens»</em>): un <em>tronco</em> sul litorale, esattamente come il corpo di Pompeo. Lucano, generazioni dopo, leggerà nel tronco di Pompeo <em>il</em> tronco di Priamo.
+      </p>
+      <p>
+        Il libro è dunque, in filigrana, una <em>etiopatogenesi</em> della violenza civile romana. La <em>urbs capta</em> mitica diventa lo specchio storico delle guerre fratricide che Augusto pretende d'aver chiuso per sempre.
+      </p>
+    </div>
+
+    <aside class="side">
+      <div class="plate" role="img" aria-label="Ricostruzione: la caduta di Troia, fiamme e cavallo">
+        <div class="placeholder">
+          <span class="glyph">II</span>
+          <span>Ilium · Nox ultima Troiæ</span>
+          <small>placeholder — incisione neoclassica / rilievo della caduta della città e della morte di Priamo</small>
+        </div>
+      </div>
+      <div class="caption"><span class="num">PL.&nbsp;II</span> &nbsp;·&nbsp; Excidium Troiæ (Verg. <em>Aen.</em> II)</div>
+
+      <div class="motifs">
+        <div class="cell">
+          <div class="h">— Inganno di Sinone</div>
+          <div class="b">Il cavallo entra: la <em>fides</em> tradita è il primo crollo di Ilio.</div>
+        </div>
+        <div class="cell">
+          <div class="h">— Morte di Priamo</div>
+          <div class="b">Il re ucciso all'altare di Giove, decapitato, abbandonato sul litorale.</div>
+        </div>
+        <div class="cell">
+          <div class="h">— Priamo / Pompeo</div>
+          <div class="b">Servio <em>ad loc.</em>: «<em>Pompei tangit historiam</em>». Il mito riflette Pelusio, 48 a.C.</div>
+        </div>
+        <div class="cell">
+          <div class="h">— Venere rivelatrice</div>
+          <div class="b">Gli dèi smantellano Troia: Enea può lasciare la città senza tradire.</div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="pullquote">
+    <q>È il primo luogo dove l'Eneide invita esplicitamente a una lettura allegorica di sé in chiave di storia romana recente.</q>
+    <div class="attr">— A. M. Bowie, <em>CQ</em> 40 (1990)</div>
+  </div>
+</section>
+
+<!-- ─────────────────────── LIBRO III ─────────────────────── -->
+<section id="libro-iii" class="libro">
+  <div class="libro-inner">
+    <div class="lead">
+      <div class="num-block">
+        <span class="roman">III<span class="dot">.</span></span>
+        <span class="booklabel">Liber Tertius</span>
+      </div>
+      <h3>Il Mediterraneo Romanizzato</h3>
+
+      <div class="verse">
+        Hic ver assiduum atque alienis mensibus æstas:<br />
+        bis gravidæ pecudes, bis pomis utilis arbos.
+        <span class="ref">Aen. III, 522–523</span>
+      </div>
+
+      <p>
+        A lungo definito «il libro più noioso dell'Eneide», il terzo è in realtà il laboratorio dell'eziologia romana. Tracia, Delo, Creta, le Strofadi, Butroto, la Sicilia: ogni tappa è atto fondativo <em>prospettato</em>, ogni luogo del Mediterraneo è già intriso di destino latino.
+      </p>
+      <p>
+        Achemenide, greco abbandonato dai compagni di Ulisse, riappare in terra dei Ciclopi: ma il Polifemo virgiliano si prende cura delle pecore, siede su un altare quasi umanizzato. Non è caos primordiale — è un <em>ordine sbagliato</em> che Roma dovrà correggere.
+      </p>
+      <p>
+        L'indovino Eleno, prima ancora che Enea metta piede in Italia, intona una <em>laudes Italiæ</em> in miniatura: primavera perenne, greggi due volte gravide, alberi due volte fruttiferi. L'Italia non è scoperta ma <em>profezia</em>: una categoria metafisica prima ancora che una geografia.
+      </p>
+    </div>
+
+    <aside class="side">
+      <div class="plate" role="img" aria-label="Ricostruzione: la nave di Enea attraversa il Mediterraneo">
+        <div class="placeholder">
+          <span class="glyph">M</span>
+          <span>Mare Internum · Iter Æneæ</span>
+          <small>placeholder — carta nautica del viaggio o mosaico delle navi troiane</small>
+        </div>
+      </div>
+      <div class="caption"><span class="num">PL.&nbsp;III</span> &nbsp;·&nbsp; Errores Æneæ (Verg. <em>Aen.</em> III)</div>
+
+      <div class="motifs">
+        <div class="cell">
+          <div class="h">— Butroto</div>
+          <div class="b">La «piccola Troia» di Eleno e Andromaca: modello <em>anti-romano</em> della rifondazione mimetica.</div>
+        </div>
+        <div class="cell">
+          <div class="h">— Achemenide</div>
+          <div class="b">L'Odissea <em>corretta</em>: anche il mostro greco è già umano. Roma corregge, non distrugge.</div>
+        </div>
+        <div class="cell">
+          <div class="h">— Laudes Italiæ</div>
+          <div class="b">L'Italia profetizzata prima d'essere vista: la geografia subordinata al destino.</div>
+        </div>
+        <div class="cell">
+          <div class="h">— Morte di Anchise</div>
+          <div class="b">A Drepano, in Sicilia: il padre muore, e con lui il legame con Troia. Enea è ormai proto-romano.</div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="pullquote">
+    <q>L'Italia è profetizzata come terra ideale <em>prima</em> ancora di essere vista — la geografia subordinata al fato.</q>
+    <div class="attr">— Eziologia virgiliana</div>
+  </div>
+</section>
+
+<!-- ─────────────────────── LIBRO IV ─────────────────────── -->
+<section id="libro-iv" class="libro alt">
+  <div class="libro-inner">
+    <div class="lead">
+      <div class="num-block">
+        <span class="roman">IV<span class="dot">.</span></span>
+        <span class="booklabel">Liber Quartus</span>
+      </div>
+      <h3>Didone, Cartagine, la Maledizione</h3>
+
+      <div class="verse">
+        Exoriare aliquis nostris ex ossibus ultor,<br />
+        qui face Dardanios ferroque sequare colonos.
+        <span class="ref">Aen. IV, 625–626</span>
+      </div>
+
+      <p>
+        Didone — regina tiria, esiliata, costruttrice di Cartagine — è la prima grande figura tragica dell'Eneide. Per intertesti è Arianna abbandonata da Teseo e Medea ferita: ma a differenza di Arianna nessun Bacco la salva. Nel mondo augusteo la passione privata deve essere sacrificata al <em>fatum</em>: Didone muore.
+      </p>
+      <p>
+        Mercurio, inviato da Giove, schiaccia Enea con un imperativo etico (IV 229–231): non la felicità conta, ma il futuro di Ascanio. La <em>pietas</em> si fa qui legge narrativa: l'eroe parte, la regina sale sulla pira.
+      </p>
+      <p>
+        Prima di trafiggersi, Didone lancia la maledizione più trasparente del poema: <em>«Sorgi dalle mie ossa, vendicatore».</em> L'<em>ultor</em> è Annibale. La pira di Didone prefigura la distruzione di Cartagine del 146 a.C. — e, per il lettore augusteo del 19 a.C., risuona inevitabilmente con la sconfitta di Cleopatra ad Azio.
+      </p>
+    </div>
+
+    <aside class="side">
+      <div class="plate" role="img" aria-label="Ricostruzione: Didone sulla pira a Cartagine">
+        <div class="placeholder">
+          <span class="glyph">D</span>
+          <span>Dido Regina · Pyra Carthaginiensis</span>
+          <small>placeholder — dipinto neoclassico / scena della pira di Didone</small>
+        </div>
+      </div>
+      <div class="caption"><span class="num">PL.&nbsp;IV</span> &nbsp;·&nbsp; Mors Didonis (Verg. <em>Aen.</em> IV)</div>
+
+      <div class="motifs">
+        <div class="cell">
+          <div class="h">— Didone / Arianna</div>
+          <div class="b">Catullo 64 <em>corretto</em>: nessun Bacco, nessuna salvezza. Solo il fato.</div>
+        </div>
+        <div class="cell">
+          <div class="h">— Didone / Cleopatra</div>
+          <div class="b">Regina straniera, suicida, antagonista di Roma: l'eco di Azio è inevitabile, ma non esclusiva.</div>
+        </div>
+        <div class="cell">
+          <div class="h">— Imperativo etico</div>
+          <div class="b">Mercurio a Enea: <em>«Ascanium … respice»</em>. La storia è dovere genealogico.</div>
+        </div>
+        <div class="cell">
+          <div class="h">— Exoriare ultor</div>
+          <div class="b">La maledizione genera Annibale: la storia romana nasce da una donna abbandonata.</div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="pullquote">
+    <q>Litora litoribus contraria, fluctibus undas imprecor, arma armis: pugnent ipsique nepotesque.</q>
+    <div class="attr">— Aen. IV, 628–629 · La guerra punica come fato cosmico</div>
+  </div>
+</section>
+
+<!-- ─────────────────────── EPILOGO ─────────────────────── -->
+<section class="epilogo">
+  <div class="crest">SPQR</div>
+  <h2>La storicizzazione virgiliana è tragica</h2>
+  <p>
+    La <em>pietas</em> vince — ma a prezzo di vittime innocenti. Didone, Turno, Amata: il <em>furor</em> non si lascia eliminare del tutto, e la maledizione di una regina diventa, secoli dopo, l'esercito di Annibale alle porte di Roma. Non c'è trionfo senza tragedia.
+  </p>
+  <p>
+    Virgilio fa convivere — è la celebre tesi di Adam Parry — <em>una voce pubblica del trionfo e una voce privata del rimpianto</em>. La grandezza dei primi quattro libri sta tutta in questa doppia voce: dispositivo ideologico perfetto, e insieme la più onesta confessione del prezzo della storia.
+  </p>
+
+  <div class="duality">
+    <div class="col">
+      <div class="word">PIETAS</div>
+      <div class="gloss">Sacrificio dei legami privati al bene collettivo. La storia romana avanza grazie ad essa.</div>
+    </div>
+    <div class="vs">·  CONTRA  ·</div>
+    <div class="col">
+      <div class="word">FUROR</div>
+      <div class="gloss">La forza che si oppone al fato. Sconfitto, mai eliminato: vive ancora nella maledizione di Didone.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER WITH BOTTOM SIGNATURE ── -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="signoff">
+      <span class="label">— Edizione &amp; Commento</span>
+      <span class="name">Elia Diego D'Anna</span>
+    </div>
+    <div class="right">
+      <span class="latin">Tantæ molis erat Romanam condere gentem.</span>
+      Æneis, Liber I, v. 33<br />
+      Sito monografico · Libri I–IV · MMXXVI
+    </div>
+  </div>
+  <div class="strip">
+    <span>Æneis</span>
+    <span>Liber I</span>
+    <span>Liber II</span>
+    <span>Liber III</span>
+    <span>Liber IV</span>
+    <span>EDD</span>
+  </div>
+</footer>
+
+<script>
+  // gentle scroll on TOC anchors
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href').slice(1);
+      const el = document.getElementById(id);
+      if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+</script>
+
+</body>
+</html>
