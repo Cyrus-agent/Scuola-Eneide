@@ -63,7 +63,7 @@
   }
   .parallax .layer {
     position: absolute;
-    inset: -25% -2% -25% -2%;       /* over-extend more so translateY can't expose edges */
+    inset: -25% -2% -25% -2%;       /* over-extend so translateY can't expose edges */
     will-change: transform;
     pointer-events: none;
   }
@@ -849,7 +849,7 @@
   <div class="layer sky-troy" data-speed="0.07"></div>
 
   <!-- distant smoke -->
-  <div class="layer smoke" data-speed="0.22"></div>
+  <div class="layer smoke drift-h" data-speed="0.22"></div>
 
   <!-- city silhouette -->
   <div class="layer flex items-end" data-speed="0.4" style="top: 50%;">
@@ -860,7 +860,7 @@
   <div class="layer glow-fire" data-speed="0.55" style="top: 60%;"></div>
 
   <!-- floating embers (CSS) -->
-  <div class="layer pointer-events-none" data-speed="0.7">
+  <div class="layer drift-h pointer-events-none" data-speed="0.7">
     <div class="absolute" style="left:10%; top:20%; width:3px; height:3px; background:#ffb066; border-radius:9999px; box-shadow: 0 0 8px #ff8a3a;"></div>
     <div class="absolute" style="left:35%; top:42%; width:2px; height:2px; background:#ffd17a; border-radius:9999px; box-shadow: 0 0 6px #ff8a3a;"></div>
     <div class="absolute" style="left:62%; top:18%; width:4px; height:4px; background:#ff8a3a; border-radius:9999px; box-shadow: 0 0 10px #ff8a3a;"></div>
@@ -1020,7 +1020,7 @@
   <div class="layer sky-voyage" data-speed="0.08"></div>
 
   <!-- clouds -->
-  <div class="layer" data-speed="0.18"
+  <div class="layer drift-h" data-speed="0.18"
        style="background: radial-gradient(ellipse 30% 12% at 20% 25%, rgba(255,255,255,.6), transparent 60%),
                           radial-gradient(ellipse 25% 10% at 70% 18%, rgba(255,255,255,.5), transparent 60%),
                           radial-gradient(ellipse 20% 8% at 50% 35%, rgba(255,255,255,.4), transparent 60%);"></div>
@@ -1205,7 +1205,7 @@
   <div class="layer sky-carthage" data-speed="0.07"></div>
 
   <!-- distant haze -->
-  <div class="layer smoke" data-speed="0.2" style="opacity:.7;"></div>
+  <div class="layer smoke drift-h" data-speed="0.2" style="opacity:.7;"></div>
 
   <!-- carthage walls silhouette -->
   <div class="layer" data-speed="0.36" style="top: 60%;">
@@ -1560,7 +1560,7 @@
           </p>
         </div>
         <div class="md:col-span-5 text-center md:text-right">
-          <div class="font-cap text-7xl text-oropallido leading-none">LXXXII</div>
+          <div class="font-cap text-7xl text-oropallido leading-none counter" data-count="82" data-format="roman">LXXXII</div>
           <div class="mt-2 font-cap text-[11px] tracking-wider2 uppercase text-travertino/60">templi · 28 a.C.</div>
         </div>
       </div>
@@ -1938,8 +1938,7 @@
       const rect = section.getBoundingClientRect();
       // only animate if near viewport
       if (rect.bottom < -200 || rect.top > vh + 200) return;
-      // progress: 0 when section bottom touches viewport top, 1 when section top touches viewport bottom
-      const center = rect.top - vh;            // negative as we scroll past
+      const center = rect.top - vh;
       const layers = section.querySelectorAll('.layer');
       layers.forEach(layer => {
         const speed = parseFloat(layer.dataset.speed || 0.2);
